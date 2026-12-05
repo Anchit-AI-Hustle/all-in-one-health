@@ -1,0 +1,52 @@
+name: Public app entry (anonymous)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/public-app-entry.yml"
+      - "mobile/capacitor.config.json"
+permissions:
+  contents: read
+jobs:
+  anonymous-public-entry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Check app startup URL and anonymous production routes
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const origin='https://times-health.anchit-tandon.com';
+          const app=JSON.parse(readFileSync('mobile/capacitor.config.json','utf8'));
+          assert.equal(app.server.url,origin+'/');
+          assert.equal(app.server.cleartext,false);
+          const agents=[
+            ['desktop','Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36'],
+            ['ios','Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148'],
+            ['android','Mozilla/5.0 (Linux; Android 14; Pixel 7; wv) AppleWebKit/537.36 Version/4.0 Chrome/131.0.0.0 Mobile Safari/537.36']
+          ];
+          const routes=[['/','data-daily-hub'],['/explore','data-consumer-directory'],['/times-health/yoga','data-vertical="yoga"'],['/times-health/run','data-vertical="run"'],['/times-health/parwah','data-vertical="parwah"'],['/times-health/loosenup','data-vertical="loosenup"']];
+          for(let attempt=1;attempt<=5;attempt++){
+            try{
+              for(const [device,ua] of agents){
+                for(const [path,marker] of routes){
+                  const response=await fetch(origin+path,{redirect:'manual',headers:{'user-agent':ua,'cache-control':'no-cache'},signal:AbortSignal.timeout(15000)});
+                  assert.equal(response.status,200,device+' '+path+' must open directly; redirect '+(response.headers.get('location')||'none'));
+                  const html=await response.text();
+                  assert.ok(html.includes(marker),device+' '+path+' expected application screen not served');
+                  assert.doesNotMatch(html,/<title>[^<]*(?:Vercel Authentication|Authentication Required|Log in to Vercel)/i);
+                  console.log('PASS anonymous',device,path);
+                }
+              }
+              const legacy=await fetch(origin+'/api/v1/plans',{redirect:'manual'});
+              assert.equal(legacy.status,404,'Legacy private API must remain unavailable');
+              process.exit(0);
+            }catch(error){console.error('Attempt '+attempt+': '+error.message);if(attempt===5)throw error;await new Promise(r=>setTimeout(r,10000))}
+          }
+          JS
