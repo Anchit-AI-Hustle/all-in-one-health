@@ -30,6 +30,7 @@ jobs:
           ln -s "$RUNNER_TEMP/health-qa/node_modules/playwright" node_modules/playwright
           "$RUNNER_TEMP/health-qa/node_modules/.bin/playwright" install --with-deps chromium
       - name: Start isolated app and wait for health screen
+        id: app_start
         run: |
           npm run start -- --hostname 127.0.0.1 > health-server.log 2>&1 &
           for n in $(seq 1 40); do
@@ -39,8 +40,12 @@ jobs:
           cat health-server.log
           exit 1
       - run: node scripts/consolidation-smoke.mjs
-      - run: node scripts/times-health-ui-smoke.mjs
-      - run: node scripts/times-health-acquisition-browser.mjs
+      - name: Consumer UI acceptance
+        if: ${{ !cancelled() && steps.app_start.outcome == 'success' }}
+        run: node scripts/times-health-ui-smoke.mjs
+      - name: Device-specific acquisition acceptance
+        if: ${{ !cancelled() && steps.app_start.outcome == 'success' }}
+        run: node scripts/times-health-acquisition-browser.mjs
       - uses: actions/upload-artifact@v7
         if: always()
         with:
