@@ -3,6 +3,7 @@ import {useEffect,useId,useRef,useState} from "react";
 import Link from "next/link";
 import {Pause,Play,ArrowRight} from "lucide-react";
 import styles from "./wellnessMotion.module.css";
+import {useExperience} from "./ExperiencePreferences";
 const themes=[
  {id:"yoga",label:"Yoga",title:"Find your balance",color:"#f3b590",deep:"#733b43",bg:"#f9e6d8"},
  {id:"run",label:"Running",title:"Find your stride",color:"#75c8ef",deep:"#193750",bg:"#dcebf8"},
@@ -29,13 +30,13 @@ function Scene({theme:t}:{theme:Theme}){
  </svg>
 }
 export default function WellnessMotion({slug,variant="scene"}:{slug?:string;variant?:"hero"|"scene"|"accent"}){
- const hero=variant==="hero";const [index,setIndex]=useState(0),[paused,setPaused]=useState(false),[visible,setVisible]=useState(false),[reduced,setReduced]=useState(false);const ref=useRef<HTMLDivElement>(null);
+ const {mode}=useExperience();const hero=variant==="hero";const [index,setIndex]=useState(0),[paused,setPaused]=useState(false),[visible,setVisible]=useState(false),[reduced,setReduced]=useState(false);const ref=useRef<HTMLDivElement>(null);
  useEffect(()=>{const m=matchMedia("(prefers-reduced-motion: reduce)");const sync=()=>setReduced(m.matches);sync();m.addEventListener("change",sync);const io=typeof IntersectionObserver==="undefined"?null:new IntersectionObserver(([e])=>setVisible(e.isIntersecting),{threshold:.12});if(!io)setVisible(true);else if(ref.current)io.observe(ref.current);return()=>{io?.disconnect();m.removeEventListener("change",sync)}},[]);
- useEffect(()=>{if(!hero||paused||reduced||!visible)return;const timer=setInterval(()=>setIndex(v=>(v+1)%6),6500);return()=>clearInterval(timer)},[hero,paused,reduced,visible]);
- const theme=hero?themes[index]:themes.find(t=>t.id===slug)??themes[0];const running=visible&&!paused&&!reduced;
+ useEffect(()=>{if(!hero||paused||reduced||!visible||mode==="essential")return;const timer=setInterval(()=>setIndex(v=>(v+1)%6),6500);return()=>clearInterval(timer)},[hero,paused,reduced,visible,mode]);
+ const theme=hero?themes[index]:themes.find(t=>t.id===slug)??themes[0];const running=visible&&!paused&&!reduced&&mode!=="essential";
  return <div ref={ref} className={styles.motion} data-wellness-motion={theme.id} data-variant={variant} data-running={running} style={{"--scene-bg":theme.bg,"--scene-ink":theme.deep,"--scene-accent":theme.color} as React.CSSProperties}>
- <div className={styles.depth} onPointerMove={e=>{if(reduced||e.pointerType!=="mouse")return;const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty("--rx",((e.clientY-r.top)/r.height-.5)*-9+"deg");e.currentTarget.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*9+"deg")}} onPointerLeave={e=>{e.currentTarget.style.setProperty("--rx","0deg");e.currentTarget.style.setProperty("--ry","0deg")}}><div className={styles.stageDepth} aria-hidden="true"><span/><span/></div><div className={styles.layer}><Scene key={theme.id} theme={theme}/></div><div className={styles.stageForeground} aria-hidden="true"><span/><span/></div></div>
+ <div className={styles.depth} onPointerMove={e=>{if(reduced||mode!=="cinematic"||e.pointerType!=="mouse")return;const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty("--rx",((e.clientY-r.top)/r.height-.5)*-9+"deg");e.currentTarget.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*9+"deg")}} onPointerLeave={e=>{e.currentTarget.style.setProperty("--rx","0deg");e.currentTarget.style.setProperty("--ry","0deg")}}><div className={styles.stageDepth} aria-hidden="true"><span/><span/></div><div className={styles.layer}><Scene key={theme.id} theme={theme}/></div><div className={styles.stageForeground} aria-hidden="true"><span/><span/></div></div>
  {hero&&<div className={styles.caption}><div><span>{theme.label}</span><Link href={"/times-health/"+theme.id}>{theme.title}<ArrowRight size={15}/></Link></div><button type="button" className={styles.pause} onClick={()=>setPaused(v=>!v)} aria-label={paused?"Resume wellness animation":"Pause wellness animation"} aria-pressed={paused}>{paused?<Play size={17}/>:<Pause size={17}/>}</button></div>}
- {!hero&&variant==="scene"&&<button type="button" className={styles.sceneReplay} onClick={()=>{setPaused(v=>!v)}} aria-label={paused?"Replay "+theme.label+" animation":"Pause "+theme.label+" animation"}>{paused?<Play size={16}/>:<Pause size={16}/>}</button>}{hero&&<div className={styles.dots} aria-label="Select wellness theme">{themes.slice(0,6).map((t,i)=><button key={t.id} type="button" aria-label={"Show "+t.label} aria-pressed={index===i} onClick={()=>{setIndex(i);setPaused(true)}}><span/></button>)}</div>}
+ {!hero&&variant==="scene"&&mode!=="essential"&&<button type="button" className={styles.sceneReplay} onClick={()=>{setPaused(v=>!v)}} aria-label={paused?"Replay "+theme.label+" animation":"Pause "+theme.label+" animation"}>{paused?<Play size={16}/>:<Pause size={16}/>}</button>}{hero&&<div className={styles.dots} aria-label="Select wellness theme">{themes.slice(0,6).map((t,i)=><button key={t.id} type="button" aria-label={"Show "+t.label} aria-pressed={index===i} onClick={()=>{setIndex(i);setPaused(true)}}><span/></button>)}</div>}
  </div>
 }

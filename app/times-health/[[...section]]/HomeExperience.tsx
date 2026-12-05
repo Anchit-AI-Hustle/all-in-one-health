@@ -6,6 +6,7 @@ import MediaImage from "./MediaImage";
 import CinematicMedia from "./CinematicMedia";
 import WellnessMotion from "./WellnessMotion";
 import DailyTracker from "./DailyTracker";
+import {LivingIntro} from "./ExperiencePreferences";
 import CommunityStories from "./CommunityStories";
 import {upcomingRaces,raceDate,runPhoto,yogaPrograms} from "./sourceCatalog";
 type Service={slug:string;title:string;description:string;tag:string};
@@ -14,7 +15,7 @@ const care=[{label:"Blood tests",slug:"diagnostics",icon:TestTube},{label:"Check
 export default function HomeExperience({services}:{services:Service[]}){
 const nextRace=upcomingRaces().slice().sort((a,b)=>a.date.localeCompare(b.date))[0];
 return <div className={d.home} data-consumer-home="v2" data-cinema-version="v1">
-<div className={d.intro}><div><p>MOVE WELL. FEEL WELL.</p><h1>Your health, today.</h1></div><span className={d.date}><CalendarDays size={17}/><span>Every day counts</span></span></div>
+<LivingIntro/>
 <DailyTracker services={services}/>
 <section className={d.section} aria-label="Yoga and running"><div className={d.sectionHead}><h2>Find your flow</h2><Link href="/explore">Explore all <ChevronRight size={17}/></Link></div>
 <div className={d.flagships} data-layout="flagships">
