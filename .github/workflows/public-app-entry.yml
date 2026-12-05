@@ -6,6 +6,8 @@ on:
     paths:
       - ".github/workflows/public-app-entry.yml"
       - "mobile/capacitor.config.json"
+      - "public/sw.js"
+      - "next.config.mjs"
 permissions:
   contents: read
 jobs:
@@ -56,6 +58,20 @@ jobs:
               }
               assert.equal(fingerprints.size,1,'Refresh requests must return one consistent build');
               console.log('PASS 12 anonymous cache-busting refreshes, one consistent build');
+              for(const path of ['/', '/times-health/yoga?source=redirect-check']){
+                const redirect=await fetch('https://times-health.pages.dev'+path,{redirect:'manual',signal:AbortSignal.timeout(15000)});
+                assert.ok([301,308].includes(redirect.status),'Pages alternate must redirect permanently, not serve an app or sign-in');
+                assert.equal(redirect.headers.get('location'),origin+path,'Redirect preserves path and query');
+                console.log('PASS canonical redirect',path);
+              }
+              const retired=await fetch(origin+'/sw.js',{redirect:'manual',signal:AbortSignal.timeout(15000)});
+              assert.equal(retired.status,200,'Legacy worker update must be available');
+              assert.match(retired.headers.get('cache-control')||'',/no-store/);
+              const worker=await retired.text();
+              assert.match(worker,/caches\.delete\('th-living-v1'\)/);
+              assert.match(worker,/registration\.unregister\(\)/);
+              assert.doesNotMatch(worker,/respondWith\(/);
+              console.log('PASS cache-first worker retirement');
               const legacy=await fetch(origin+'/api/v1/plans',{redirect:'manual'});
               assert.equal(legacy.status,404,'Legacy private API must remain unavailable');
               process.exit(0);
