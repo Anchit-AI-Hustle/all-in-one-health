@@ -41,6 +41,9 @@ jobs:
           cat health-server.log
           exit 1
       - run: node scripts/consolidation-smoke.mjs
+      - name: Live health tracker acceptance
+        if: ${{ !cancelled() && steps.app_start.outcome == 'success' }}
+        run: node scripts/live-health-browser.test.mjs
       - name: Consumer UI acceptance
         if: ${{ !cancelled() && steps.app_start.outcome == 'success' }}
         run: node scripts/times-health-ui-smoke.mjs
