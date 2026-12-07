@@ -18,8 +18,8 @@
 <key>PayloadVersion</key><integer>1</integer>
 <key>PayloadIdentifier</key><string>com.anchittandon.timeshealth.profile</string>
 <key>PayloadUUID</key><string>EC65EB8B-CB04-47FC-A0B9-1440DCC7337E</string>
-<key>PayloadDisplayName</key><string>Times Health+ website shortcut</string>
-<key>PayloadOrganization</key><string>Times Health+ concept by Anchit Tandon</string>
-<key>PayloadDescription</key><string>Adds only a removable web shortcut to the Times Health+ independent concept. No device management or certificates.</string>
+<key>PayloadDisplayName</key><string>Times Health+ app</string>
+<key>PayloadOrganization</key><string>Anchit Tandon</string>
+<key>PayloadDescription</key><string>Adds Times Health+ to your Home Screen as a full-screen web app. Independent concept by Anchit Tandon. Contains only a removable Web Clip; no device management or certificates.</string>
 <key>PayloadRemovalDisallowed</key><false/>
 </dict></plist>
