@@ -6,6 +6,7 @@ import MediaImage from "./MediaImage";
 import CinematicMedia from "./CinematicMedia";
 import WellnessMotion from "./WellnessMotion";
 import DailyTracker from "./DailyTracker";
+import ActivityDashboard from "./ActivityDashboard";
 import {LivingIntro} from "./ExperiencePreferences";
 import CommunityStories from "./CommunityStories";
 import {upcomingRaces,raceDate,runPhoto,yogaPrograms} from "./sourceCatalog";
@@ -16,6 +17,7 @@ export default function HomeExperience({services}:{services:Service[]}){
 const nextRace=upcomingRaces().slice().sort((a,b)=>a.date.localeCompare(b.date))[0];
 return <div className={d.home} data-consumer-home="v2" data-cinema-version="v1">
 <LivingIntro/>
+<ActivityDashboard/>
 <DailyTracker services={services}/>
 <section className={d.section} aria-label="Yoga and running"><div className={d.sectionHead}><h2>Yoga & running</h2><Link href="/explore">Explore all <ChevronRight size={17}/></Link></div>
 <div className={d.flagships} data-layout="flagships">
