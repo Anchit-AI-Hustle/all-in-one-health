@@ -23,6 +23,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run build
       - run: npm run typecheck
+      - run: node --experimental-sqlite scripts/account-worker.test.mjs
       - run: node --experimental-strip-types scripts/times-health-acquisition-policy.test.mjs
       - name: Install isolated browser runner without mutating the application dependencies
         run: |
