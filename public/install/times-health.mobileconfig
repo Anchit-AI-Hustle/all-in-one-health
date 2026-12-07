@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>PayloadContent</key><array><dict>
+<key>PayloadType</key><string>com.apple.webClip.managed</string>
+<key>PayloadVersion</key><integer>1</integer>
+<key>PayloadIdentifier</key><string>com.anchittandon.timeshealth.webclip</string>
+<key>PayloadUUID</key><string>AAE7BD0C-55BD-4DD7-BE88-ECBC9FE1B80D</string>
+<key>PayloadDisplayName</key><string>Times Health+ website</string>
+<key>URL</key><string>https://times-health.anchit-tandon.com/</string>
+<key>Label</key><string>Times Health+</string>
+<key>FullScreen</key><true/>
+<key>IsRemovable</key><true/>
+</dict></array>
+<key>PayloadType</key><string>Configuration</string>
+<key>PayloadVersion</key><integer>1</integer>
+<key>PayloadIdentifier</key><string>com.anchittandon.timeshealth.profile</string>
+<key>PayloadUUID</key><string>EC65EB8B-CB04-47FC-A0B9-1440DCC7337E</string>
+<key>PayloadDisplayName</key><string>Times Health+ website shortcut</string>
+<key>PayloadDescription</key><string>Adds only a removable web shortcut to the Times Health+ independent concept. No device management or certificates.</string>
+<key>PayloadRemovalDisallowed</key><false/>
+</dict></plist>
