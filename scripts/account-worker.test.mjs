@@ -1,0 +1,23 @@
+import assert from "node:assert/strict";
+import { DatabaseSync } from "node:sqlite";
+import worker from "../cloudflare/account-worker.mjs";
+const sqlite=new DatabaseSync(":memory:");
+sqlite.exec("CREATE TABLE accounts(phone_key TEXT PRIMARY KEY,phone_last4 TEXT NOT NULL,salt TEXT NOT NULL,pin_digest TEXT NOT NULL,created_at INTEGER NOT NULL); CREATE TABLE sessions(token_hash TEXT PRIMARY KEY,phone_key TEXT NOT NULL,expires_at INTEGER NOT NULL); CREATE TABLE limits(key TEXT PRIMARY KEY,count INTEGER NOT NULL,expires_at INTEGER NOT NULL)");
+function statement(sql,args=[]){return {bind(...args){return statement(sql,args)},async first(){return sqlite.prepare(sql).get(...args)??null},async run(){return {meta:{changes:sqlite.prepare(sql).run(...args).changes}}}}}
+const env={DB:{prepare:statement,async batch(stmts){sqlite.exec("BEGIN");try{const results=[];for(const s of stmts)results.push(await s.run());sqlite.exec("COMMIT");return results}catch(e){sqlite.exec("ROLLBACK");throw e}}},PEPPER:"isolated-test-only-credential-not-production"};
+const url="https://times-health.anchit-tandon.com/api/account";
+const data={action:"start",phone:"+919000000001",pin:"5827"};
+const call=(body,session="",origin="https://times-health.anchit-tandon.com")=>worker.fetch(new Request(url,{method:body?"POST":"GET",headers:{"Content-Type":"application/json","Origin":origin,"CF-Connecting-IP":"192.0.2.10",...(session?{"Cookie":session}:{})},...(body?{body:JSON.stringify(body)}:{})}),env);
+const get=await call();assert.deepEqual(await get.json(),{configured:true,signedIn:false,phoneVerified:false});
+assert.equal((await call({...data,mode:"signup"},"","https://example.org")).status,403);
+const signed=await call({...data,mode:"signup"});assert.equal(signed.status,200);assert.equal((await signed.json()).signedIn,true);
+const setCookie=signed.headers.get("Set-Cookie");assert.match(setCookie,/Secure; HttpOnly; SameSite=Strict/);
+const cookie=setCookie.split(";")[0];assert.equal((await (await call(null,cookie)).json()).signedIn,true);
+assert.equal((await call({...data,mode:"signup"})).status,409);
+assert.equal((await call({...data,mode:"signin",pin:"5828"})).status,401);
+const login=await call({...data,mode:"signin"});assert.equal(login.status,200);const newCookie=login.headers.get("Set-Cookie").split(";")[0];
+assert.equal((await call({action:"logout"},newCookie)).status,200);assert.equal((await (await call(null,newCookie)).json()).signedIn,false);
+assert.equal((await call({...data,mode:"signin",pin:"5830"})).status,401);
+assert.equal((await call({...data,mode:"signin"})).status,429);
+const stored=sqlite.prepare("SELECT * FROM accounts").get();assert.equal(stored.phone_last4,"0001");assert.notEqual(stored.phone_key,data.phone);assert.notEqual(stored.pin_digest,data.pin);
+console.log("PASS: isolated signup, signin, wrong PIN, session persistence, logout, origin validation, rate limiting, no plaintext credentials");
