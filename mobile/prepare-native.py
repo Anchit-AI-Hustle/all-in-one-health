@@ -2,7 +2,7 @@
 Only read access to steps, distance and active energy is requested.
 Uses the Python standard library; no paid design or build tools.
 """
-import sys, pathlib, plistlib, xml.etree.ElementTree as ET, struct, zlib, math
+import sys, pathlib, plistlib, xml.etree.ElementTree as ET, struct, zlib, math, re
 root=pathlib.Path(__file__).resolve().parent
 platform=sys.argv[1]
 def png(path,size):
@@ -29,6 +29,12 @@ def png(path,size):
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_bytes(b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",size,size,8,2,0,0,0))+chunk(b"IDAT",zlib.compress(b"".join(rows),9))+chunk(b"IEND",b""))
 if platform=="android":
+    # Health Connect library requires Android 8.0 (API 26); do not override its manifest.
+    variables=root/"android/variables.gradle"
+    raw=variables.read_text()
+    raw,n=re.subn(r"(minSdkVersion\s*=\s*)\d+",lambda m:m.group(1)+str(max(26,int(m.group(0).split("=")[1].strip()))),raw,count=1)
+    if n!=1:raise SystemExit("Cannot locate Android minimum SDK")
+    variables.write_text(raw)
     android="http://schemas.android.com/apk/res/android"
     tools="http://schemas.android.com/tools"
     ET.register_namespace("android",android);ET.register_namespace("tools",tools)
