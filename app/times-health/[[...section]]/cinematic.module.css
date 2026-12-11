@@ -32,3 +32,5 @@
 .cinema[data-cinema-running=true] :is(.camera,.atmosphere span,.traces){animation-play-state:running}
 }
 @media(prefers-reduced-motion:reduce){.cinema *{animation:none!important;transform:none!important}.atmosphere,.traces{display:none}.control{display:none}}
+
+@media(prefers-reduced-motion:no-preference){.cinema[data-cinema-running=true] .camera{animation-duration:7s}.cinema[data-cinema-kind=photo] .camera{animation-name:cinematicPush}@keyframes cinematicPush{0%,100%{transform:scale(1.02) translate3d(0,0,0)}50%{transform:scale(1.14) translate3d(-1.8%,1%,0)}}.cinema[data-cinematic-media=run] .traces{opacity:.48}.cinema[data-cinematic-media=yoga] .atmosphere span:first-child{filter:blur(24px)}}
