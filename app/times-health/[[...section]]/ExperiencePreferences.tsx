@@ -9,9 +9,9 @@ const defaults={phase:"morning" as Phase,mode:"cinematic" as Mode,phasePref:"aut
 const Context=createContext(defaults);
 function timePhase():Phase{const hour=new Date().getHours();return hour>=5&&hour<12?"morning":hour>=12&&hour<17?"afternoon":hour>=17&&hour<21?"evening":"night"}
 export function ExperienceProvider({children}:{children:React.ReactNode}){
- const [phase,setClock]=useState<Phase>("morning");const [mode,setCapability]=useState<Mode>("cinematic");
+ const [clock,setClock]=useState<Phase>("morning");const [capability,setCapability]=useState<Mode>("cinematic"); const [phasePref,setPhase]=useState<PhasePref>("auto");const [modePref,setMode]=useState<ModePref>("auto");
  useEffect(()=>{const m=matchMedia("(prefers-reduced-motion: reduce)");const sync=()=>{setClock(timePhase());const n=navigator as Navigator&{deviceMemory?:number;connection?:{saveData?:boolean;effectiveType?:string}};const low=n.connection?.saveData||/^(slow-2g|2g)$/.test(n.connection?.effectiveType||"");setCapability(m.matches||low?"essential":(n.deviceMemory!==undefined&&n.deviceMemory<3)?"balanced":"cinematic")};sync();m.addEventListener("change",sync);const id=setInterval(sync,60000);return()=>{m.removeEventListener("change",sync);clearInterval(id)}},[]);
- const phasePref="auto" as const,modePref="auto" as const,setPhase=(_:PhasePref)=>{},setMode=(_:ModePref)=>{};
+ const phase=phasePref==="auto"?clock:phasePref;const mode=capability==="essential"?"essential":modePref==="auto"?capability:modePref;
  return <Context.Provider value={{phase,mode,phasePref,modePref,setPhase,setMode}}><div data-visual-mode={mode} data-day-phase={phase} className={s.environment}>{children}</div></Context.Provider>
 }
 export const useExperience=()=>useContext(Context);

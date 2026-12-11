@@ -17,13 +17,14 @@ export default function HomeExperience({services}:{services:Service[]}){
 const nextRace=upcomingRaces().slice().sort((a,b)=>a.date.localeCompare(b.date))[0];
 return <div className={d.home} data-consumer-home="v2" data-cinema-version="v1">
 <LivingIntro/>
-<ActivityDashboard compact/>
-<DailyTracker services={services}/>
+
 <section className={d.section} aria-label="Yoga and running"><div className={d.sectionHead}><h2>Yoga & running</h2><Link href="/explore">Explore all <ChevronRight size={17}/></Link></div>
 <div className={d.flagships} data-layout="flagships">
-<article className={d.yogaCard}><div className={d.photo}><CinematicMedia src={yogaPrograms[0].image} alt={yogaPrograms[0].name} kind="art" theme="yoga" priority/><span className={d.photoTag}>YOGA</span></div><div className={d.featureBody}><h3>Yoga & mobility</h3><p>Guided yoga, breathwork and mobility.</p><Link className={d.featureCTA} href={root+"/yoga"}>Explore classes <ArrowRight size={19}/></Link></div></article>
+<article className={d.yogaCard}><div className={d.photo}><CinematicMedia src="/brands/yoga-hero.png" alt="Official TimesHealth+ Yoga programme imagery" kind="photo" theme="yoga" priority/><span className={d.photoTag}>YOGA</span></div><div className={d.featureBody}><h3>Yoga & mobility</h3><p>Guided yoga, breathwork and mobility.</p><Link className={d.featureCTA} href={root+"/yoga"}>Explore classes <ArrowRight size={19}/></Link></div></article>
 <article className={d.runCard}><div className={d.photo}><CinematicMedia src={runPhoto.url} alt="Times Internet Half Marathon Delhi 2026" theme="run" priority/><span className={d.photoTag}>RUN · DELHI 2026 HIGHLIGHTS</span></div><div className={d.featureBody}><h3>Running & marathons</h3>{nextRace?<Link className={d.raceDate} href={root+"/run/"+nextRace.slug} data-next-race={nextRace.slug}><CalendarDays size={18}/><span><small>NEXT RACE · {nextRace.city}</small><strong>{raceDate(nextRace.date)}</strong></span><ChevronRight size={18}/></Link>:<p>Explore city race editions.</p>}<Link className={d.featureCTA} href={root+"/run"}>Explore races <ArrowRight size={19}/></Link></div></article>
 </div></section>
+<ActivityDashboard compact/>
+<DailyTracker services={services}/>
 <section id="explore" className={d.section}><div className={d.sectionHead}><h2>Healthcare essentials</h2><Link href="/explore">All services <ChevronRight size={17}/></Link></div><div className={d.care} data-layout="care">{care.map(({label,slug,icon:Icon})=><Link key={slug} href={root+"/"+slug}><span><Icon size={25} strokeWidth={1.8}/></span><strong>{label}</strong></Link>)}</div></section>
 <section className={d.section}><div className={d.sectionHead}><h2>Family health & mental wellbeing</h2></div><div className={d.family} data-layout="support">
 <Link href={root+"/parwah"}><div><small>PARWAH</small><h3>Family health</h3><p>Organise appointments, records and care for your family.</p><span>Explore <ArrowRight size={15}/></span></div><WellnessMotion slug="parwah" variant="accent"/></Link>

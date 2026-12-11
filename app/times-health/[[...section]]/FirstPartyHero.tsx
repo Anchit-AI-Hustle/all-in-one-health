@@ -8,7 +8,7 @@ export default function FirstPartyHero({theme}:{theme:"yoga"|"run"}){
  return <section className={s.shell} data-vertical={theme} data-service-landing={theme} data-first-party-hero={theme}>
  <Link className={s.back} href="/explore"><ArrowLeft size={16}/> Explore services</Link>
  <div className={s.hero}>
- <div className={s.copy}><div className={s.brand}>{yoga?<Activity size={18}/>:<Footprints size={18}/>} {yoga?"TIMES HEALTH+":"TIMES INTERNET HALF MARATHON"}</div>
+ <div className={s.copy}><div className={s.brand}>{yoga?<img src="/brands/timeshealth.svg" alt="TimesHealth+" style={{width:148,height:"auto"}}/>:<><img src="/brands/times-internet.webp" alt="Times Internet" style={{width:155,height:"auto",objectFit:"contain"}}/><span>HALF MARATHON</span></>}</div>
  <h1>{yoga?"Daily online yoga classes":"Your next finish line."}</h1>
  <p>{yoga?"Make time for movement, breathwork and calm with expert-led yoga.":"Discover city editions, select your race distance and start preparing for the day."}</p>
  {yoga?<div className={s.instructors}><Users size={19}/><div><strong>Apurva Tilwani & Shynee Narang</strong><small>Daily yoga instructors</small></div></div>:race?<Link href={"/times-health/run/"+race.slug} className={s.instructors}><CalendarDays size={19}/><div><strong>{race.city} · {raceDate(race.date)}</strong><small>Next scheduled race</small></div><ArrowRight size={17}/></Link>:null}
