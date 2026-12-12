@@ -462,88 +462,88 @@ Library: `fast-check` (npm devDependency, zero cost), run through Node's test ru
 
 For any generated set of health entries, the dashboard renderer never emits a numeric 0 for a metric with no entry.
 
-**Validates: Requirements Requirements 7.2**
+**Validates: Requirements 7.2**
 
 ### Property 2: Merge idempotence
 
 For any sequence of native and manual entries, applying the sync merge twice yields the same result as applying it once, and the native source label survives.
 
-**Validates: Requirements Requirements 8.2, 8.3**
+**Validates: Requirements 8.2, 8.3**
 
 ### Property 3: Day-key timezone mapping
 
 For any UTC timestamp, the Asia/Kolkata day key is between the UTC day key of that instant and the next day, and the mapping is total (no timestamp maps to an invalid date).
 
-**Validates: Requirements Requirements 8.5**
+**Validates: Requirements 8.5**
 
 ### Property 4: Aggregation consistency
 
 For any set of daily entries, the weekly and monthly aggregates equal the sum of their daily values, and custom date-range sums include exactly the entries in range.
 
-**Validates: Requirements Requirements 10.1, 14.3**
+**Validates: Requirements 10.1, 14.3**
 
 ### Property 5: Deterministic assistant
 
 For any user state, the suggestion engine produces the same ordered list, and any dismissed suggestion is absent for that occurrence while remaining for subsequent days.
 
-**Validates: Requirements Requirements 11.1, 11.3**
+**Validates: Requirements 11.1, 11.3**
 
 ### Property 6: Journey completion idempotence
 
 Marking a journey day complete any number of times produces exactly one completion record.
 
-**Validates: Requirements Requirements 13.4**
+**Validates: Requirements 13.4**
 
 ### Property 7: Hydration sum
 
 For any generated sequence of add/undo operations, the displayed total equals the sum of remaining log entries, and the total is within [0, 15000].
 
-**Validates: Requirements Requirements 14.1**
+**Validates: Requirements 14.1**
 
 ### Property 8: GPS distance symmetry and bounds
 
 For any two generated points, d(a,b) = d(b,a); d(a,a) = 0; the jump filter never accepts a point pair whose implied speed exceeds 12 m/s; the sum of kilometre splits approximates total distance within tolerance.
 
-**Validates: Requirements Requirements 16.2, 16.4**
+**Validates: Requirements 16.2, 16.4**
 
 ### Property 9: Training safety progression
 
 For any generated plan, week-over-week volume never increases by more than 10%, the final two weeks taper, and every calendar day has exactly one assigned workout or rest.
 
-**Validates: Requirements Requirements 17.1, 17.2**
+**Validates: Requirements 17.1, 17.2**
 
 ### Property 10: Challenge progress from real entries only
 
 For any entry set and challenge, progress is a monotone non-decreasing function of recorded entries, and zero entries yield zero progress.
 
-**Validates: Requirements Requirements 18.1, 18.4**
+**Validates: Requirements 18.1, 18.4**
 
 ### Property 11: Nutrition macro sums
 
 For any generated meal of items, meal totals equal the sum of item macros scaled by serving size.
 
-**Validates: Requirements Requirements 21.1**
+**Validates: Requirements 21.1**
 
 ### Property 12: Entitlement non-activation
 
 For any client-side input, no paid entitlement activates without a verified server-side entitlement record.
 
-**Validates: Requirements Requirements 23.2, 23.3**
+**Validates: Requirements 23.2, 23.3**
 
 ### Property 13: Row-level security access matrix
 
 For any two distinct users and any row, user A's read/write of user B's data is denied — matching the reference access matrix.
 
-**Validates: Requirements Requirements 26.1, 26.2**
+**Validates: Requirements 26.1, 26.2**
 
 ### Property 14: Auth response indistinguishability and rate bounding
 
 For any generated pair (existing number, non-existing number), the OTP-start response is byte-identical; for any burst of OTP requests, the number of accepted requests never exceeds the configured limit within the window.
 
-**Validates: Requirements Requirements 4.2, 4.6**
+**Validates: Requirements 4.2, 4.6**
 
 ### Property 15: XML import round trip
 
 For any generated set of samples, export → import yields the same values with duplicates removed and units converted consistently (round trip).
 
-**Validates: Requirements Requirements 9.3, 7.5**
+**Validates: Requirements 9.3, 7.5**
