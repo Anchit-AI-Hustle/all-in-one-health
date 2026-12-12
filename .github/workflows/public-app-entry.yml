@@ -8,6 +8,9 @@ on:
       - "mobile/capacitor.config.json"
       - "public/sw.js"
       - "next.config.mjs"
+      - "app/Buddhi.tsx"
+      - "app/api/buddhi/**"
+      - "app/lib/buddhiKnowledge.ts"
 permissions:
   contents: read
 jobs:
@@ -34,7 +37,8 @@ jobs:
             ['android','Mozilla/5.0 (Linux; Android 14; Pixel 7; wv) AppleWebKit/537.36 Version/4.0 Chrome/131.0.0.0 Mobile Safari/537.36']
           ];
           const routes=[['/','data-living-intro'],['/explore','data-consumer-directory'],['/times-health/yoga','data-vertical="yoga"'],['/times-health/run','data-vertical="run"'],['/times-health/parwah','data-vertical="parwah"'],['/times-health/loosenup','data-vertical="loosenup"']];
-          for(let attempt=1;attempt<=5;attempt++){
+          const maxAttempts=10;
+          for(let attempt=1;attempt<=maxAttempts;attempt++){
             try{
               for(const [device,ua] of agents){
                 for(const [path,marker] of routes){
@@ -46,6 +50,22 @@ jobs:
                   console.log('PASS anonymous',device,path);
                 }
               }
+              const askBuddhi=(question)=>fetch(origin+'/api/buddhi',{
+                method:'POST',
+                redirect:'manual',
+                headers:{'content-type':'application/json'},
+                body:JSON.stringify({question}),
+                signal:AbortSignal.timeout(15000)
+              });
+              const reply=await askBuddhi('Half marathon training');
+              assert.equal(reply.status,200,'Buddhi must respond anonymously on the canonical domain');
+              assert.match(reply.headers.get('cache-control')||'',/no-store/);
+              const guidance=await reply.json();
+              assert.equal(guidance.mode,'retrieval');
+              assert.ok(guidance.sources.some(source=>source.route==='/times-health/run'),'Buddhi must cite a source and link to Running');
+              const oversized=await askBuddhi('é'.repeat(3000));
+              assert.equal(oversized.status,413,'Buddhi must enforce the request byte limit in production');
+              console.log('PASS anonymous Buddhi retrieval, feature link and request limit');
               const fingerprints=new Set();
               for(let refresh=0;refresh<12;refresh++){
                 const response=await fetch(origin+'/?release-check='+refresh,{redirect:'manual',headers:{'cache-control':'no-cache','pragma':'no-cache'},signal:AbortSignal.timeout(15000)});
@@ -75,6 +95,6 @@ jobs:
               const legacy=await fetch(origin+'/api/v1/plans',{redirect:'manual'});
               assert.equal(legacy.status,404,'Legacy private API must remain unavailable');
               process.exit(0);
-            }catch(error){console.error('Attempt '+attempt+': '+error.message);if(attempt===5)throw error;await new Promise(r=>setTimeout(r,10000))}
+            }catch(error){console.error('Attempt '+attempt+': '+error.message);if(attempt===maxAttempts)throw error;await new Promise(r=>setTimeout(r,10000))}
           }
           JS
