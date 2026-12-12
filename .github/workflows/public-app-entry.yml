@@ -7,6 +7,7 @@ on:
       - ".github/workflows/public-app-entry.yml"
       - "mobile/capacitor.config.json"
       - "public/sw.js"
+      - "public/_headers"
       - "next.config.mjs"
       - "app/Buddhi.tsx"
       - "app/api/buddhi/**"
@@ -84,6 +85,13 @@ jobs:
                 assert.equal(redirect.headers.get('location'),origin+path,'Redirect preserves path and query');
                 console.log('PASS canonical redirect',path);
               }
+              const profile=await fetch(origin+'/install/times-health.mobileconfig',{redirect:'manual',signal:AbortSignal.timeout(15000)});
+              assert.equal(profile.status,200,'The iOS profile must be downloadable directly');
+              assert.match(profile.headers.get('content-type')||'',/application\/x-apple-aspen-config/);
+              assert.match(profile.headers.get('content-disposition')||'',/attachment; filename=times-health\.mobileconfig/);
+              assert.match(profile.headers.get('cache-control')||'',/no-store/);
+              assert.match(await profile.text(),/com\.apple\.webClip\.managed/);
+              console.log('PASS iOS profile download and asset headers');
               const retired=await fetch(origin+'/sw.js',{redirect:'manual',signal:AbortSignal.timeout(15000)});
               assert.equal(retired.status,200,'Legacy worker update must be available');
               assert.match(retired.headers.get('cache-control')||'',/no-store/);
