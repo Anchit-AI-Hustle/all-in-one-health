@@ -13,7 +13,7 @@ export const evidence:Evidence[]=[
 {id:"care",title:"TimesHealth+ healthcare navigation",url:"https://times-health.anchit-tandon.com/explore",route:"/explore",keywords:"doctor test screening checkup pharmacy medicine insurance benefits appointment recovery physiotherapy",text:"Find relevant healthcare services and prepare questions for a qualified clinician. Confirm booking, prices, eligibility and coverage directly with the provider. The app cannot diagnose, prescribe or guarantee an appointment."},
 {id:"routine",title:"TimesHealth+ daily routine",url:"https://times-health.anchit-tandon.com/",route:"/times-health/lifeengine",keywords:"routine plan reminder habit daily weekly sleep hydration water goal tracker",text:"Use the daily tracker to review recorded activity, sleep and hydration and choose the next incomplete habit. The web app supports manual logging; device health access depends on compatible native builds. Missing measurements are not invented."}
 ];
-const tokens=(s:string)=>s.toLowerCase().match(/[a-z0-9]+/g)||[];
+const tokens = (text: string): string[] => text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
 const stop=new Set(["the","a","an","to","for","my","i","me","how","can","what","is","and","of","in","with","want","help","do","you"]);
 export function retrieve(query:string){const words=[...new Set(tokens(query).filter(w=>!stop.has(w)))];return evidence.map(e=>({e,score:words.reduce((n,w)=>n+(tokens(e.keywords).includes(w)?3:tokens(e.text).includes(w)?1:0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,4).map(x=>x.e);}
 export function urgent(query:string){return /chest pain|can't breathe|cannot breathe|difficulty breathing|severe bleeding|unconscious|overdose|kill myself|suicid|self.harm|stroke symptoms/i.test(query);}
