@@ -42,6 +42,8 @@ Tools should be grouped by capability and must have real implementations:
 - `family.prepare`: family care tasks only for the authorised account and subject.
 - `wellbeing.start`: guided relaxation, journaling and yoga/running/nutrition journeys.
 - `services.search/book`: real service availability and booking handoff; do not claim a booking without provider confirmation.
+- `sports.plan/share`: prepare a game with sport, location, date, time, duration, player count and an estimated split; share an invitation only after the user initiates it.
+- `sports.provider_handoff`: route the user to Hudle for live inventory or Huddle Arena for its published grounds and direct booking contact. Do not represent a local game plan as a booking.
 - `research.search`: current trusted sources, citations and source freshness.
 
 Each tool must declare input schema, required permissions, sensitivity, side effects, idempotency key, executor, verification query and rollback/undo behaviour.
@@ -68,7 +70,7 @@ The Disha endpoint previously returned curated retrieval results only. It did no
 6. The browser saves the schedule to the same local preference store used by Personal Care; compatible native builds also request notification permission and schedule local notifications.
 7. The assistant reports the executor's actual outcome. On the web, it says the schedule is saved on this device and explains that calendar export is needed for alerts while the site is closed.
 
-This is an initial vertical slice, not full JARVIS parity. The remaining work is to introduce a secure model-backed planner/tool loop and expand the health-specific registry only as each executor, permission boundary and verification test is ready. The production Worker currently exposes only its static assets binding; no model provider binding or AI credential was found during this implementation. Do not silently add paid inference or copy a secret from another product. Enable model-backed reasoning only after an approved, configured provider is available.
+The Play vertical now also includes sport selection, city/neighbourhood and schedule planning, optional estimated cost splitting, local plan persistence, user-initiated WhatsApp invitation sharing, Hudle app handoff and Huddle Arena's published venue/contact directory. Live inventory, slot holds, provider checkout, payment and booking confirmation remain provider-owned because no authorised booking API or partner credentials are configured. This is an initial vertical slice, not full JARVIS parity. The remaining work is to introduce a secure model-backed planner/tool loop and expand the health-specific registry only as each executor, permission boundary and verification test is ready. The production Worker currently exposes only its static assets binding; no model provider binding or AI credential was found during this implementation. Do not silently add paid inference or copy a secret from another product. Enable model-backed reasoning only after an approved, configured provider is available.
 
 ## Acceptance gates
 
