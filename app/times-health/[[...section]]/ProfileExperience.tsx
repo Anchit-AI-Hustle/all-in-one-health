@@ -13,7 +13,7 @@ type Connection={id:string;name:string;kind:string;status:string;canConnect:bool
 const defaults:Profile={displayName:"",language:"en",activityLevel:"moderate",goals:[],preferredActivities:[],unitSystem:"metric",onboardingComplete:false,updatedAt:null};
 const goals=[["build_consistency","Build a consistent routine"],["improve_fitness","Improve overall fitness"],["run_5k","Prepare for a 5K"],["run_10k","Prepare for a 10K"],["strength","Build strength"],["flexibility","Improve flexibility"],["better_sleep","Improve sleep routine"],["stress_management","Manage everyday stress"],["general_wellbeing","Support everyday wellbeing"]];
 const activities=[["walking","Walking"],["running","Running"],["yoga","Yoga"],["strength","Strength training"],["cycling","Cycling"],["swimming","Swimming"],["sports","Sports"],["meditation","Meditation"]];
-const statusLabel:Record<string,string>={device_permission:"Device permission",blocked:"Not enabled",approval_required:"Partner approval required",native_sdk_required:"Native SDK required",use_health_connect:"Use Health Connect"};
+const statusLabel:Record<string,string>={device_permission:"Device permission",blocked:"Not enabled",approval_required:"Partner approval required",native_sdk_required:"Native SDK required",use_health_connect:"Use Health Connect",review_required:"Privacy review required",retired:"Retired"};
 
 export default function ProfileExperience(){
  const [profile,setProfile]=useState<Profile>(defaults),[connections,setConnections]=useState<Connection[]>([]),[step,setStep]=useState(1),[editing,setEditing]=useState(false),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[error,setError]=useState(""),[message,setMessage]=useState("");
