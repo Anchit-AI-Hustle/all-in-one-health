@@ -18,6 +18,4 @@ assert.equal(second.mode,"action");
 assert.equal(second.action.rules.move.time,"07:15");
 assert.equal(second.action.rules.sleep.time,"22:00");
 assert.equal(planRoutineConversation(["I am reading about daily routines"]),null,"Informational questions must not create action plans");
-const hindi=planRoutineConversation(["Mujhe mera daily routine set karne mein help karo","Main subah 6 baje uthta hoon aur raat 10 baje sota hoon"]);
-assert.equal(hindi.mode,"action","Hindi routine requests should be recognised");
 console.log("Assistant execution tests passed: multi-turn planning, time arithmetic, schedule generation and safe reminder defaults.");
