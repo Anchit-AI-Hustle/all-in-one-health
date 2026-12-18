@@ -16,11 +16,9 @@ const activities=[["walking","Walking"],["running","Running"],["yoga","Yoga"],["
 const statusLabel:Record<string,string>={device_permission:"Device permission",blocked:"Not enabled",approval_required:"Partner approval required",native_sdk_required:"Native SDK required",use_health_connect:"Use Health Connect"};
 
 export default function ProfileExperience(){
- const [profile,setProfile]=useState<Profile>(defaults),[connections,setConnections]=useState<Connection[]>([]),[step,setStep]=useState(1),[editing,setEditing]=useState(false),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[error,setError]=useState(""),[message,setMessage]=useState(""),[platform,setPlatform]=useState("web");
+ const [profile,setProfile]=useState<Profile>(defaults),[connections,setConnections]=useState<Connection[]>([]),[step,setStep]=useState(1),[editing,setEditing]=useState(false),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[error,setError]=useState(""),[message,setMessage]=useState("");
  useEffect(()=>{
   let active=true;
-  const cap=(window as Window&{Capacitor?:{isNativePlatform?:()=>boolean;getPlatform?:()=>string}}).Capacitor;
-  setPlatform(cap?.isNativePlatform?.()?cap.getPlatform?.()||"native":"web");
   Promise.all([
    fetch("/api/account/profile",{cache:"no-store"}).then(async r=>{const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not load your profile.");return d.profile as Profile}),
    fetch("/api/account/fitness",{cache:"no-store"}).then(async r=>{const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not load connection options.");return d.connections as Connection[]})
