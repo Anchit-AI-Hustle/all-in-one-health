@@ -16,6 +16,24 @@ try{for(const [name,cfg] of [["desktop",{viewport:{width:1440,height:960}}],["iP
   await runningSource.waitFor();
   const openRunning = runningSource.locator("..").getByRole("link", {name:"Open feature"});
   assert.equal(await openRunning.getAttribute("href"), "/times-health/run");
+  await panel.getByRole("button", {name:"New conversation"}).click();
+  await panel.getByLabel("Ask Disha").fill("Help me set my daily routine");
+  await panel.getByLabel("Ask Disha").press("Enter");
+  await panel.getByText(/What time do you usually wake up and go to bed/).waitFor();
+  await panel.getByLabel("Ask Disha").fill("I wake at 6:30 am and sleep at 10:30 pm");
+  await panel.getByLabel("Ask Disha").press("Enter");
+  const saveRoutine = panel.getByRole("button", {name:"Save my routine",exact:true});
+  await saveRoutine.waitFor();
+  await panel.getByText(/movement at 07:15, hydration at 08:00, and a wind-down routine at 22:00/).waitFor();
+  await saveRoutine.click();
+  await panel.getByRole("status").getByText(/saved on this device/).waitFor();
+  const savedRoutine = await page.evaluate(() => JSON.parse(localStorage.getItem("th-personal-care-v1") || "null"));
+  assert.equal(savedRoutine.move.time,"07:15");
+  assert.equal(savedRoutine.water.time,"08:00");
+  assert.equal(savedRoutine.sleep.time,"22:00");
+  assert.equal(savedRoutine.medicine.enabled,false);
+  assert.equal(savedRoutine.bp.enabled,false);
+
   await panel.getByLabel("Ask Disha").press("Escape");
   await panel.waitFor({state:"detached"});
   await page.waitForFunction(() => document.activeElement?.getAttribute("aria-label") === "Open Disha assistant");
