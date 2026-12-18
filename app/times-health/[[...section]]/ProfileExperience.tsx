@@ -13,7 +13,7 @@ type Connection={id:string;name:string;kind:string;status:string;canConnect:bool
 const defaults:Profile={displayName:"",language:"en",activityLevel:"moderate",goals:[],preferredActivities:[],unitSystem:"metric",onboardingComplete:false,updatedAt:null};
 const goals=[["build_consistency","Build a consistent routine"],["improve_fitness","Improve overall fitness"],["run_5k","Prepare for a 5K"],["run_10k","Prepare for a 10K"],["strength","Build strength"],["flexibility","Improve flexibility"],["better_sleep","Improve sleep routine"],["stress_management","Manage everyday stress"],["general_wellbeing","Support everyday wellbeing"]];
 const activities=[["walking","Walking"],["running","Running"],["yoga","Yoga"],["strength","Strength training"],["cycling","Cycling"],["swimming","Swimming"],["sports","Sports"],["meditation","Meditation"]];
-const statusLabel:Record<string,string>={device_permission:"Device permission",blocked:"Not enabled",approval_required:"Partner approval required",native_sdk_required:"Native SDK required",use_health_connect:"Use Health Connect",review_required:"Privacy review required",retired:"Retired"};
+const statusLabel:Record<string,string>={device_permission:"Device permission",native_integration_required:"Native integration required",blocked:"Not enabled",approval_required:"Partner approval required",native_sdk_required:"Native SDK required",use_health_connect:"Use Health Connect",review_required:"Privacy review required",retired:"Retired"};
 
 export default function ProfileExperience(){
  const [profile,setProfile]=useState<Profile>(defaults),[connections,setConnections]=useState<Connection[]>([]),[step,setStep]=useState(1),[editing,setEditing]=useState(false),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[error,setError]=useState(""),[message,setMessage]=useState("");
@@ -69,7 +69,7 @@ export default function ProfileExperience(){
      <div className={styles.connectionIcon}>{item.kind==="native"?<Smartphone size={20}/>:<Activity size={20}/>}</div>
      <div className={styles.connectionCopy}><strong>{item.name}</strong><span>{item.detail}</span></div>
      <span className={styles.status}><Clock3 size={13}/>{statusLabel[item.status]||item.status}</span>
-     {item.id==="apple_health"||item.id==="health_connect"?<Link className={styles.connectLink} href="/times-health/health">Open health tracker <ArrowRight size={15}/></Link>:<span className={styles.locked}><LockKeyhole size={14}/> Not available yet</span>}
+     <span className={styles.locked}><LockKeyhole size={14}/>{item.canConnect?"Connect account":"Connection not enabled"}</span>
     </article>)}
    </div>
    <p className={styles.privacy}><LockKeyhole size={16}/> Your current account uses an unverified preview sign-in. Third-party health-data OAuth connections remain disabled until verified account authentication, provider credentials and encrypted token storage are in place. We will not show a fake “Connected” state.</p>
