@@ -11,3 +11,13 @@ Upload the account Worker as an ES module with the dedicated D1 binding DB and a
 ## Acceptance
 
 Test successful creation, duplicate signup, wrong PIN, sign-in, cookie persistence, sign-out/revocation, request origin and rate limiting using isolated fixtures. Separately verify canonical HTTPS account GET and browser rendering. Do not report a live pass from repository or deployment status alone.
+
+## Profile and fitness connection boundaries
+
+The account worker now serves `/api/account/profile` and `/api/account/fitness` under the existing `/api/account*` route. The profile migration is `cloudflare/migrations/0002_profiles.sql`; it creates a per-account profile record with display name, language, activity level, selected wellness goals, preferred activities and units. It intentionally excludes date of birth, gender, diagnoses, medication lists, clinical records, biometric readings and third-party OAuth tokens.
+
+The profile is scoped to the signed-in D1 account and requires the existing HttpOnly session cookie. The setup wizard supports save-progress and completion, and the profile remains editable. The connection catalogue reports provider capabilities and blockers; it does not represent any third-party service as connected.
+
+The current PIN-only account is still an unverified preview identity. It is not strong enough to authorise third-party health-data access. Strava, Oura, WHOOP and Google Health OAuth are therefore blocked until verified account authentication, provider app credentials, least-privilege scopes, encrypted token storage, revocation and data-deletion flows are implemented and tested. Garmin additionally requires partner approval. Samsung Health requires a native SDK integration. Apple Health and Android Health Connect are device-permission integrations and must be granted from compatible native builds, not browser pages.
+
+Do not enable third-party OAuth by setting a display flag. The provider connection must be implemented end-to-end, with state/PKCE validation, token encryption at rest, refresh/revocation, consent records, scoped data retrieval, rate limiting and deletion handling. No OAuth secrets or tokens belong in Git.
