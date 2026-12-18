@@ -17,5 +17,9 @@ const second=planRoutineConversation(["hi can you help me set my daily routine",
 assert.equal(second.mode,"action");
 assert.equal(second.action.rules.move.time,"07:15");
 assert.equal(second.action.rules.sleep.time,"22:00");
+const withoutSuffix=planRoutineConversation(["help me set my daily routine","I wake up at 6 and go to bed at 10"]);
+assert.equal(withoutSuffix.mode,"action");
+assert.equal(withoutSuffix.action.rules.move.time,"06:45","Wake times without a suffix default to morning");
+assert.equal(withoutSuffix.action.rules.sleep.time,"21:30","Bedtimes without a suffix default to evening");
 assert.equal(planRoutineConversation(["I am reading about daily routines"]),null,"Informational questions must not create action plans");
 console.log("Assistant execution tests passed: multi-turn planning, time arithmetic, schedule generation and safe reminder defaults.");
