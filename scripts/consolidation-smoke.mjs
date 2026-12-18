@@ -26,7 +26,7 @@ try{for(const [name,cfg] of [["desktop",{viewport:{width:1440,height:960}}],["iP
   await saveRoutine.waitFor();
   await panel.getByText(/movement at 07:15, hydration at 08:00, and a wind-down routine at 22:00/).waitFor();
   await saveRoutine.click();
-  await panel.getByRole("status").getByText(/saved on this device/).waitFor();
+  await panel.getByText(/Your three reminders were saved on this device/).waitFor();
   const savedRoutine = await page.evaluate(() => JSON.parse(localStorage.getItem("th-personal-care-v1") || "null"));
   assert.equal(savedRoutine.move.time,"07:15");
   assert.equal(savedRoutine.water.time,"08:00");
