@@ -7,16 +7,7 @@ import ProfileExperience from "./ProfileExperience";
 import s from "./wellbeing.module.css";
 
 type AccountState={configured:boolean;signedIn:boolean;phoneLast4?:string;phoneVerified?:boolean};
-const destinations=[
- {href:"/times-health/health",title:"Health tracker",detail:"Record activity and review your trends.",Icon:Activity},
- {href:"/times-health/wellbeing",title:"My Wellbeing",detail:"Personal routines, reminders and cuff readings.",Icon:HeartPulse},
- {href:"/times-health/yoga",title:"Yoga & mobility",detail:"Explore programmes and plan a practice.",Icon:Heart},
- {href:"/times-health/run",title:"Running & races",detail:"Plan a session and explore race editions.",Icon:Footprints},
- {href:"/times-health/nutrition",title:"Nutrition",detail:"Explore nutrition programmes and tools.",Icon:Apple},
- {href:"/times-health/parwah",title:"Family care",detail:"Explore family-care coordination.",Icon:Users},
- {href:"/times-health/loosenup",title:"Mental wellbeing",detail:"Take a guided wellbeing break.",Icon:Heart},
- {href:"/times-health/lifeengine",title:"My routine",detail:"Build a weekly movement and rest routine.",Icon:CalendarDays},
-];
+
 
 export default function AccountExperience(){
  const [mode,setMode]=useState<"signin"|"signup">("signin");
