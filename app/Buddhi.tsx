@@ -110,7 +110,8 @@ export default function Disha() {
           role: "assistant",
           text: data.answer,
           mode: data.mode,
-          sources: Array.isArray(data.sources) ? data.sources : []
+          sources: Array.isArray(data.sources) ? data.sources : [],
+          action: data.action?.type === "save_reminder_schedule" ? data.action : undefined
         }
       ]);
     } catch {
@@ -182,17 +183,6 @@ export default function Disha() {
                 }
               >
                 <p>{msg.text}</p>
-                {msg.action && (
-                  <div className={s.actionCard}>
-                    <strong>{msg.action.label}</strong>
-                    <ul>
-                      {(["move","water","sleep"] as const).map((kind)=>(
-                        <li key={kind}>{({move:"Movement",water:"Hydration",sleep:"Wind-down"}[kind])} · {msg.action!.rules[kind].time}</li>
-                      ))}
-                    </ul>
-                    {msg.actionStatus ? <p role="status">{msg.actionStatus}</p> : <button type="button" disabled={!!msg.actionBusy} onClick={()=>void executeAction(msg.id,msg.action!)}>{msg.actionBusy?"Saving…":"Save my routine"}</button>}
-                  </div>
-                )}
                 {msg.action && (
                   <div className={s.actionCard}>
                     <strong>{msg.action.label}</strong>
