@@ -393,3 +393,10 @@
     animation: none;
   }
 }
+
+.actionCard{margin-top:12px;padding:12px;border:1px solid #b8d9cb;border-radius:13px;background:#f4faf6;color:#173f33}
+.actionCard strong{display:block;font-size:13px;margin-bottom:6px}
+.actionCard ul{margin:0 0 10px;padding-left:18px;font-size:12px;line-height:1.7}
+.actionCard button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 13px;border:0;border-radius:9px;background:#185c49;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.actionCard button:disabled{opacity:.6;cursor:wait}
+.actionCard p{margin:8px 0 0;font-size:12px;line-height:1.5}
