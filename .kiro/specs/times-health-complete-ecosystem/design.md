@@ -447,7 +447,7 @@ Property-based tests are not suitable for the UI rendering, CRUD and configurati
 | EXT-06 | Parwah cross-product data API | Authorised integration between products | Parwah product team | Local family reminder; handoff to Parwah |
 | EXT-07 | LoosenUp cross-product data API | Authorised integration between products | LoosenUp product team | In-app calm tools; handoff to LoosenUp |
 | EXT-08 | Indian food database (licensed) | Licensed source at ₹0 | Nutrition data provider | Bundled local estimate table (labelled) |
-| EXT-09 | Venue booking (TH+ Play) | Venue availability API | Sports venue network | Static sample venues; planning tools |
+| EXT-09 | Venue booking (TH+ Play) | Authorised live inventory/booking API and commercial permission | Hudle / Huddle Arena / other venue partners | Local game planning, published Huddle venue directory, Hudle app handoff and Huddle call/email handoff; no simulated slot or payment |
 | EXT-10 | Partner benefits (PharmEasy, Sony LIV, etc.) | Commercial partnership agreements | Times Prime / partners | Static catalogue; link to partner |
 | EXT-11 | Paid Apple developer team (HealthKit, App Store) | Apple Developer Program membership | Developer | Free personal-signing build; Core Motion; XML import |
 | EXT-12 | Commercial rewards fulfilment | Authorised rewards partner | Rewards team | Local non-monetary badges |
