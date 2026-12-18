@@ -8,7 +8,7 @@ const root="/times-health";
 const groups=[
  {title:"Move & recover",items:[["yoga","Yoga",Activity],["run","Marathons & running",Footprints],["play","Sports & fitness",Dumbbell],["recovery","Physiotherapy & recovery",Activity]]},
  {title:"Healthcare",items:[["consultations","Find a doctor",Stethoscope],["diagnostics","Blood tests",TestTube],["checkups","Health checkups",ClipboardCheck],["pharmacy","Medicines",Pill],["coverage","Health benefits",ShieldCheck]]},
- {title:"Everyday wellbeing",items:[["health","Health tracker",Heart],["nutrition","Times Health+ Diet",Apple],["parwah","Parwah · Family health",Users],["loosenup","LoosenUp · Mental wellbeing",Heart],["lifeengine","My routine",CalendarDays]]}
+ {title:"Everyday wellbeing",items:[["health","Health tracker",Heart],["nutrition","Times Health+ Diet",Apple],["parwah","Parwah · Family health",Users],["loosenup","LoosenUp · Mental wellbeing",Heart],["loosenup#breathing-exercises","Breathing exercises (4 rhythms)",Sparkles],["loosenup#games","18 Calm games",Activity],["lifeengine","My routine",CalendarDays]]}
 ] as const;
 const primary=[{id:"home",label:"Home",href:root,Icon:Home},{id:"health",label:"Health",href:root+"/health",Icon:Heart},{id:"yoga",label:"Yoga",href:root+"/yoga",Icon:Activity},{id:"run",label:"Running",href:root+"/run",Icon:Footprints},{id:"explore",label:"Explore",href:"/explore",Icon:Compass}];
 function activeId(section:string){if(section==="wellbeing"||section==="account")return section;return section==="home"||section==="mobile"?"home":section==="yoga"||section==="run"||section==="health"?section:"explore"}
