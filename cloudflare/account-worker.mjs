@@ -11,7 +11,8 @@ function reply(data,status=200,token){const h=new Headers({"Content-Type":"appli
 function sessionToken(req){return (req.headers.get("Cookie")||"").split(";").map(x=>x.trim()).find(x=>x.startsWith(cookie+"="))?.slice(cookie.length+1)||""}
 async function limit(db,key,max,seconds,now){const row=await db.prepare("INSERT INTO limits(key,count,expires_at) VALUES (?,1,?) ON CONFLICT(key) DO UPDATE SET count=CASE WHEN expires_at<=? THEN 1 ELSE count+1 END, expires_at=CASE WHEN expires_at<=? THEN excluded.expires_at ELSE expires_at END RETURNING count").bind(key,now+seconds,now,now).first();return row&&row.count<=max}
 export default {async fetch(req,env){
- if(new URL(req.url).pathname!=="/api/account")return reply({error:"Not found"},404);
+ const pathname=new URL(req.url).pathname;
+ if(pathname!=="/api/account"&&pathname!=="/api/account/profile"&&pathname!=="/api/account/fitness")return reply({error:"Not found"},404);
  if(!env.DB||!env.PEPPER||env.PEPPER.length<32)return reply({configured:false,signedIn:false,error:"Account service unavailable"},503);
  const now=Math.floor(Date.now()/1000);
  try{
