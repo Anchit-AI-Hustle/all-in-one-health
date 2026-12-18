@@ -7,31 +7,31 @@ try{for(const [name,cfg] of [["desktop",{viewport:{width:1440,height:960}}],["iP
  const {defaultBrowserType,...settings}=cfg;const context=await browser.newContext({...settings,reducedMotion:"no-preference",recordVideo:{dir:"health-qa/consolidation/"+name+"/video"}});const page=await context.newPage();await page.goto(origin+"/");await page.locator("[data-living-intro]").waitFor();assert.equal(await page.locator("[data-daily-hub]").count(),1);assert.equal(await page.locator("[data-acquisition-promotion],[data-install-top-cta]").count(),0);
  await page.locator('[data-visual-mode="cinematic"]').waitFor();assert.equal(await page.getByText("Visual preferences",{exact:true}).count(),0);const expectedPhase=await page.evaluate(()=>{const h=new Date().getHours();return h>=5&&h<12?"morning":h>=12&&h<17?"afternoon":h>=17&&h<21?"evening":"night"});await page.locator('[data-day-phase="'+expectedPhase+'"]').waitFor();await page.evaluate(()=>localStorage.setItem("times-health-visual-preferences-v1",JSON.stringify({phase:"night",mode:"essential"})));await page.reload();await page.locator('[data-visual-mode="cinematic"][data-day-phase="'+expectedPhase+'"]').waitFor();await page.emulateMedia({reducedMotion:"reduce"});await page.locator('[data-visual-mode="essential"]').waitFor();assert.equal(await page.locator('[data-cinema-running="true"]').count(),0);await page.screenshot({path:"health-qa/consolidation/"+name+"/home.png",fullPage:true});
  if (name === "iPhone") {
-  const launcher = page.getByRole("button", {name:"Open Buddhi assistant"});
+  const launcher = page.getByRole("button", {name:"Open Disha assistant"});
   await launcher.click();
-  const panel = page.getByRole("region", {name:"Buddhi health assistant"});
-  await panel.getByLabel("Ask Buddhi").waitFor();
+  const panel = page.getByRole("region", {name:"Disha health assistant"});
+  await panel.getByLabel("Ask Disha").waitFor();
   await panel.getByRole("button", {name:"Half marathon training"}).click();
   const runningSource = panel.getByRole("link", {name:"NHS Couch to 5K"});
   await runningSource.waitFor();
   const openRunning = runningSource.locator("..").getByRole("link", {name:"Open feature"});
   assert.equal(await openRunning.getAttribute("href"), "/times-health/run");
-  await panel.getByLabel("Ask Buddhi").press("Escape");
+  await panel.getByLabel("Ask Disha").press("Escape");
   await panel.waitFor({state:"detached"});
-  await page.waitForFunction(() => document.activeElement?.getAttribute("aria-label") === "Open Buddhi assistant");
+  await page.waitForFunction(() => document.activeElement?.getAttribute("aria-label") === "Open Disha assistant");
 
   await page.goto(origin + "/times-health/run");
   await launcher.waitFor();
   const request = page.request;
-  const urgent = await request.post(origin + "/api/buddhi", {data:{question:"Chest pain and running"}});
+  const urgent = await request.post(origin + "/api/disha", {data:{question:"Chest pain and running"}});
   assert.equal(urgent.status(), 200);
   assert.equal(urgent.headers()["cache-control"], "no-store");
   const urgentReply = await urgent.json();
   assert.equal(urgentReply.mode, "urgent");
   assert.deepEqual(urgentReply.sources, []);
-  const oversized = await request.post(origin + "/api/buddhi", {data:{question:"é".repeat(3000)}});
+  const oversized = await request.post(origin + "/api/disha", {data:{question:"é".repeat(3000)}});
   assert.equal(oversized.status(), 413);
-  const malformed = await request.post(origin + "/api/buddhi", {data:"{",headers:{"content-type":"application/json"}});
+  const malformed = await request.post(origin + "/api/disha", {data:"{",headers:{"content-type":"application/json"}});
   assert.equal(malformed.status(), 400);
   await page.goto(origin + "/");
  }

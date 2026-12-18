@@ -52,7 +52,7 @@ export async function POST(request: Request) {
   if (urgent(question)) {
     return NextResponse.json({
       mode: "urgent",
-      answer: "If these symptoms are happening now or someone is in immediate danger, seek urgent medical help. In India call 112 or your local emergency number. If you may hurt yourself, contact a trusted person and seek immediate support. Do not wait for this assistant.",
+      answer: "Agar yeh symptoms abhi ho rahe hain ya koi emergency lag rahi hai, toh turant medical help lein. India mein 112 ya apne nazdeeki emergency number par call karein. Agar aap khud ko nuksaan pahunchane ke baare mein soch rahe hain, toh kisi bharosemand insaan se turant baat karein. Is assistant ka intezaar na karein.",
       sources: [],
     }, { headers });
   }
@@ -61,7 +61,7 @@ export async function POST(request: Request) {
   if (hits.length === 0) {
     return NextResponse.json({
       mode: "retrieval",
-      answer: "I do not have enough relevant evidence to answer that. Try a question about running, yoga, meals, family care, stress or daily activity. For medical concerns, consult a qualified clinician.",
+      answer: "Abhi mere paas is sawaal ka exact guide nahi hai. Aap yoga, ghar ka Indian diet plan, running, stress, neend, family care ya daily activity ke baare mein poochh sakte hain. Kisi bhi medical concern ke liye doctor se zaroor milein.",
       sources: [],
     }, { headers });
   }

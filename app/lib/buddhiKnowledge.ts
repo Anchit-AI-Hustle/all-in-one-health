@@ -9,18 +9,19 @@ export const evidence:Evidence[]=[
 {id:"races",title:"Times Internet marathon events",url:"https://timeshealthplus.com/times-events/marathon",route:"/times-health/run",keywords:"race marathon registration bib event date city running",text:"Explore race editions and confirm current dates, eligibility, distances, registration availability and fees with the official organiser. This knowledge entry does not establish live availability."},
 {id:"parwah",title:"Parwah family care",url:"https://parwah-hq.anchit-tandon.com/",route:"/times-health/parwah",keywords:"family parent father mother elderly child caregiver appointment medicine records task",text:"Coordinate care responsibilities, appointments and important contacts with family members' permission. Shared records require a separate authorised Parwah account. Never change medication doses based on a reminder."},
 {id:"loosenup",title:"LoosenUp",url:"https://loosenup.anchit-tandon.com/",route:"/times-health/loosenup",keywords:"loosenup game journal mood breathing sleep stress wellbeing",text:"Explore gentle breaks, games and emotional check-ins. The integrated page includes relaxation activities, while the original application provides additional tools. For persistent distress seek qualified support."},
-{id:"dietplans",title:"TimesHealth+ diet programmes",url:"https://timeshealthplus.com/TH/diet-plans",route:"/times-health/nutrition",keywords:"diet dietitian nutrition plans membership fees consultation",text:"Explore professional diet programmes and confirm current prices, availability and consultation details on the official page."},
+{id:"dietplans",title:"TimesHealth+ diet programmes",url:"https://timeshealthplus.com/TH/diet-plans",route:"/times-health/nutrition",keywords:"diet dietitian nutrition plans membership fees consultation pcos pcod diabetes thyroid gut weight loss kickstart transform whatsapp indian meal",text:"Times Health+ Diet offers personalised Indian home-cooked meal plans designed by certified dietitians with weekly 1-on-1 consultations, blood-work review and daily WhatsApp support across weight loss, PCOS, diabetes, thyroid and gut health (Kickstart, Transform and Transform+). Confirm current prices, free 15-minute call slots and availability on the official page."},
 {id:"care",title:"TimesHealth+ healthcare navigation",url:"https://times-health.anchit-tandon.com/explore",route:"/explore",keywords:"doctor test screening checkup pharmacy medicine insurance benefits appointment recovery physiotherapy",text:"Find relevant healthcare services and prepare questions for a qualified clinician. Confirm booking, prices, eligibility and coverage directly with the provider. The app cannot diagnose, prescribe or guarantee an appointment."},
 {id:"routine",title:"TimesHealth+ daily routine",url:"https://times-health.anchit-tandon.com/",route:"/times-health/lifeengine",keywords:"routine plan reminder habit daily weekly sleep hydration water goal tracker",text:"Use the daily tracker to review recorded activity, sleep and hydration and choose the next incomplete habit. The web app supports manual logging; device health access depends on compatible native builds. Missing measurements are not invented."}
 ];
 const tokens = (text: string): string[] => text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
-const stop = new Set(["the", "a", "an", "to", "for", "my", "i", "me", "how", "can", "what", "is", "and", "of", "in", "with", "want", "help", "do", "you", "please", "should", "your", "about"]);
+const stop = new Set(["the", "a", "an", "to", "for", "my", "i", "me", "how", "can", "what", "is", "and", "of", "in", "with", "want", "help", "do", "you", "please", "should", "your", "about", "ke", "ka", "ki", "ko", "mein", "se", "hai", "hain", "kya", "kaise", "liye", "mera", "meri", "mujhe", "apna", "apni"]);
 const synonyms: Record<string, string[]> = {
-  running: ["run"], runner: ["run"], runners: ["run"], marathons: ["marathon"],
-  anxious: ["anxiety"], stressed: ["stress"], stressors: ["stress"],
-  meals: ["meal"], dietary: ["diet"], dietitian: ["diet"],
-  parents: ["parent"], father: ["parent"], mother: ["parent"],
-  medicines: ["medicine"], medication: ["medicine"], medications: ["medicine"], meds: ["medicine"]
+  running: ["run"], runner: ["run"], runners: ["run"], marathons: ["marathon"], daudna: ["run"], daud: ["run"], chalna: ["walking", "activity"],
+  anxious: ["anxiety"], stressed: ["stress"], stressors: ["stress"], tanaav: ["stress"], chinta: ["anxiety"], neend: ["sleep"],
+  meals: ["meal"], dietary: ["diet"], dietitian: ["diet"], khana: ["meal", "diet"], khaana: ["meal", "diet"], vajan: ["weight"], wajan: ["weight"], pet: ["gut"],
+  parents: ["parent"], father: ["parent"], mother: ["parent"], maa: ["parent", "family"], papa: ["parent", "family"], parivar: ["family"],
+  medicines: ["medicine"], medication: ["medicine"], medications: ["medicine"], meds: ["medicine"], dawai: ["medicine"], dawa: ["medicine"],
+  paani: ["water", "hydration"], pani: ["water", "hydration"], sehat: ["activity", "routine"]
 };
 export function retrieve(query: string) {
   const words = [...new Set(tokens(query).filter(word => !stop.has(word)))];

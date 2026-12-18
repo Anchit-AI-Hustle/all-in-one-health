@@ -1,5 +1,6 @@
 .cinema{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:#182d3a;--scene-light:#bedbff;--scene-glow:#75aade;--scene-edge:#132c46}
 .cinema[data-cinematic-media=yoga]{--scene-light:#ffefc8;--scene-glow:#e8a478;--scene-edge:#673b38;background:#eddbcb}
+.cinema[data-cinematic-media=nutrition]{--scene-light:#eef8dc;--scene-glow:#96c98e;--scene-edge:#204736;background:#e9f1e5}
 .camera{position:absolute;inset:0;display:grid;place-items:center;transform:scale(1);will-change:transform}
 .camera>[data-media-kind]{position:absolute;inset:0;width:100%;height:100%}
 .camera img{width:100%;height:100%;object-fit:cover;transform:none!important}

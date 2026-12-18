@@ -24,6 +24,7 @@ import WellbeingCompanion from "./WellbeingCompanion";
 import AccountExperience from "./AccountExperience";
 import GetApp from "./GetApp";
 import HealthTrackerExperience from "./HealthTrackerExperience";
+import DietExperience from "./DietExperience";
 import {raceEditions,raceDate,yogaPrograms,runPhoto,sourceVerifiedOn} from "./sourceCatalog";
 import type {Metadata} from "next";
 
@@ -113,13 +114,16 @@ const products = [
   },
   {
     "slug": "nutrition",
-    "title": "Nutrition & diet plans",
-    "tag": "Food & nutrition",
-    "description": "Explore personalised diet programmes and prepare for a consultation.",
+    "title": "Times Health+ Diet",
+    "tag": "Personalised Indian diet plans",
+    "description": "Personalised Indian diet plans designed by certified dietitians around your home-cooked meals, with weekly consultations and daily WhatsApp support.",
     "href": "https://timeshealthplus.com/TH/diet-plans",
     "action": "Explore diet plans",
     "features": [
-      "Professional diet plans"
+      "1-on-1 certified dietitians",
+      "Home-cooked Indian meal plans",
+      "Weight loss, PCOS, diabetes & thyroid",
+      "Weekly reviews & daily WhatsApp support"
     ]
   },
   {
@@ -203,12 +207,13 @@ const products = [
 const icons = {yoga:Activity,run:Footprints,diagnostics:TestTube,checkups:ClipboardCheck,consultations:Stethoscope,parwah:HeartPulse,nutrition:Apple,recovery:Activity,loosenup:Heart,play:Dumbbell,pharmacy:Pill,coverage:ShieldCheck,lifeengine:CalendarDays};
 const plans = [{name:"Free",detail:"Essential wellness tools and basic family care."},{name:"Prime Individual",detail:"Personal wellness programmes."},{name:"Prime Family",detail:"Family wellness programmes."},{name:"Corporate",detail:"Workplace wellness programmes."}];
 export async function generateMetadata({params}:{params:Promise<{section?:string[]}>}):Promise<Metadata>{
- const route=(await params).section??[];const section=route[0]??"home";const race=section==="run"?raceEditions.find(r=>r.slug===route[1]):undefined;const programme=section==="yoga"?yogaPrograms.find(p=>p.slug===route[1]):undefined;const product=products.find(p=>p.slug===section);const downloading=["get","install","download","ios","android"].includes(section);
- return {title:section==="case-study"?"Times Health+ | Product case study":section==="deck"?"Times Health+ | Executive presentation":race?race.city+" "+race.year+" Half Marathon | Times Health+":programme?programme.name+" | Times Health+":downloading?"Get Times Health+ on your phone":section==="explore"?"Explore all services | Times Health+":product?product.title+" | Times Health+":"Times Health+ | Yoga, Running & Everyday Wellness",description:downloading?"Explore everyday wellness.":product?.description??"Explore yoga, marathon events and everyday wellness in one place.",robots:{index:false,follow:false}};
+ const route=(await params).section??[];const rawSection=route[0]??"home";const section=rawSection==="diet"||rawSection==="diet-plans"?"nutrition":rawSection;const race=section==="run"?raceEditions.find(r=>r.slug===route[1]):undefined;const programme=section==="yoga"?yogaPrograms.find(p=>p.slug===route[1]):undefined;const product=products.find(p=>p.slug===section);const downloading=["get","install","download","ios","android"].includes(section);
+ return {title:section==="case-study"?"Times Health+ | Product case study":section==="deck"?"Times Health+ | Executive presentation":race?race.city+" "+race.year+" Half Marathon | Times Health+":programme?programme.name+" | Times Health+":downloading?"Get Times Health+ on your phone":section==="explore"?"Explore all services | Times Health+":product?product.title+" | Times Health+":"Times Health+ | Yoga, Running & Everyday Wellness",description:downloading?"Explore everyday wellness.":product?.description??"Explore yoga, marathon events, personalised diet plans and everyday wellness in one place.",robots:{index:false,follow:false}};
 }
 export default async function TimesHealth({params}:{params:Promise<{section?:string[]}>}){
  const segments=(await params).section??[];
- const section=segments[0]??"home";
+ const rawSection=segments[0]??"home";
+ const section=rawSection==="diet"||rawSection==="diet-plans"?"nutrition":rawSection;
  if(segments.length===1&&(section==="case-study"||section==="deck"))return <BoardReview mode={section}/>;
  const race=section==="run"?raceEditions.find(r=>r.slug===segments[1]):undefined;
  const programme=section==="yoga"?yogaPrograms.find(p=>p.slug===segments[1]):undefined;
@@ -223,7 +228,7 @@ export default async function TimesHealth({params}:{params:Promise<{section?:str
 
  <p className={styles.notice}>Independent product concept · Not an official Times Internet service</p>
  <main id="main-content" tabIndex={-1} data-health-screen={section}><MotionExperience section={section}/>
- {race?<><RaceExperience city={race.slug}/><CommunityStories slug="run"/></>:programme?<><section className={styles.detail} data-vertical="yoga"><Link href="/times-health/yoga" className={styles.back}><ArrowLeft size={16}/> All yoga programmes</Link><p className={styles.eyebrow}>YOGA PROGRAMME</p><h1>{programme.name}</h1><div className={styles.programDetailImage}><MediaImage src={programme.image} alt={programme.name} kind="art" priority/></div><p>{programme.description}</p><p><strong>Instructor:</strong> {programme.teacher}</p><p className={styles.disclosure}>View current class timings, membership prices and enrolment details.</p><div className={styles.actions}><a href={programme.source} className={styles.primary}>Classes & memberships <ArrowRight size={16}/></a><Link href="/times-health/yoga#session-tools" className={styles.secondary}>Plan a session</Link></div></section><CommunityStories slug="yoga"/></>:section==="health"?<HealthTrackerExperience/>:product?<>{product.slug==="yoga"||product.slug==="run"?<FirstPartyHero theme={product.slug}/>:product.slug==="parwah"||product.slug==="loosenup"?<ProductBrandHero slug={product.slug}/>: <section className={styles.serviceLanding} data-vertical={product.slug} data-service-landing={product.slug}><Link className={styles.back} href="/explore"><ArrowLeft size={16} aria-hidden="true"/> Explore services</Link><p className={styles.eyebrow}>{product.tag}</p><h1>{product.title}</h1><p className={styles.serviceSummary}>{product.description}</p><div className={styles.serviceVisualPair} data-photo-led={product.slug==="yoga"||product.slug==="run"}>{(product.slug==="yoga"||product.slug==="run")&&<div className={styles.serviceLandingArt}>{product.slug==="yoga"?<CinematicMedia src={yogaPrograms[0].image} alt="Times Health+ yoga programme" theme="yoga" kind="art" priority/>:product.slug==="run"?<CinematicMedia src={runPhoto.url} alt="Photograph from the Delhi 2026 marathon coverage" theme="run" priority/>:null}</div>}<WellnessMotion slug={product.slug}/></div>{product.slug==="run"&&<p className={styles.sourceNote}><a href={runPhoto.source}>{runPhoto.caption}</a></p>}</section>}{product.slug==="loosenup"&&<div className={styles.loosenupJumps}><a href="#health-mode">Two-minute reset</a><a href="#games">18 calm games</a></div>}{(product.slug==="yoga"||product.slug==="loosenup")&&<ImmersivePractice theme={product.slug}/>}<HealthModes key={product.slug+"-mode"} slug={product.slug}/>{product.slug==="loosenup"&&<GameGallery/>}{product.slug==="run"&&<RaceExperience/>}<ActivityTools key={product.slug+"-activity"} slug={product.slug}/><ConsumerTools key={product.slug} slug={product.slug}/><CommunityStories slug={product.slug}/></>:
+ {race?<><RaceExperience city={race.slug}/><CommunityStories slug="run"/></>:programme?<><section className={styles.detail} data-vertical="yoga"><Link href="/times-health/yoga" className={styles.back}><ArrowLeft size={16}/> All yoga programmes</Link><p className={styles.eyebrow}>YOGA PROGRAMME</p><h1>{programme.name}</h1><div className={styles.programDetailImage}><MediaImage src={programme.image} alt={programme.name} kind="art" priority/></div><p>{programme.description}</p><p><strong>Instructor:</strong> {programme.teacher}</p><p className={styles.disclosure}>View current class timings, membership prices and enrolment details.</p><div className={styles.actions}><a href={programme.source} className={styles.primary}>Classes & memberships <ArrowRight size={16}/></a><Link href="/times-health/yoga#session-tools" className={styles.secondary}>Plan a session</Link></div></section><CommunityStories slug="yoga"/></>:section==="health"?<HealthTrackerExperience/>:product?<>{product.slug==="yoga"||product.slug==="run"||product.slug==="nutrition"?<FirstPartyHero theme={product.slug}/>:product.slug==="parwah"||product.slug==="loosenup"?<ProductBrandHero slug={product.slug}/>: <section className={styles.serviceLanding} data-vertical={product.slug} data-service-landing={product.slug}><Link className={styles.back} href="/explore"><ArrowLeft size={16} aria-hidden="true"/> Explore services</Link><p className={styles.eyebrow}>{product.tag}</p><h1>{product.title}</h1><p className={styles.serviceSummary}>{product.description}</p><div className={styles.serviceVisualPair} data-photo-led={false}><WellnessMotion slug={product.slug}/></div></section>}{product.slug==="loosenup"&&<div className={styles.loosenupJumps}><a href="#health-mode">Two-minute reset</a><a href="#games">18 calm games</a></div>}{(product.slug==="yoga"||product.slug==="loosenup")&&<ImmersivePractice theme={product.slug}/>}<HealthModes key={product.slug+"-mode"} slug={product.slug}/>{product.slug==="loosenup"&&<GameGallery/>}{product.slug==="run"&&<RaceExperience/>}{product.slug==="nutrition"&&<DietExperience/>}<ActivityTools key={product.slug+"-activity"} slug={product.slug}/><ConsumerTools key={product.slug} slug={product.slug}/><CommunityStories slug={product.slug}/></>:
  download?<GetApp/>:
  section==="account"?<AccountExperience/>:
  section==="wellbeing"?<WellbeingCompanion/>:
