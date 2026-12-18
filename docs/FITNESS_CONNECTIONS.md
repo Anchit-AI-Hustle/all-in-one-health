@@ -12,8 +12,8 @@ Third-party sign-in integrations use OAuth 2.0 authorization-code flow only. The
 
 | Provider | Integration path | Current state / dependency |
 |---|---|---|
-| Apple Health | HealthKit native iOS permission | Feasible on compatible iOS native builds; not available in browser. |
-| Android Health Connect | Health Connect native Android permission | Feasible on compatible Android native builds; not available in browser. |
+| Apple Health | HealthKit native iOS permission | Feasible in principle on iOS native builds; native plugin, HealthKit entitlement and permission flow are not yet implemented. Not available in browser. |
+| Android Health Connect | Health Connect native Android permission | Feasible in principle on Android native builds; Health Connect SDK permissions and device tests are not yet implemented. Not available in browser. |
 | Strava | OAuth 2.0 + Strava API v3 | Technically feasible after registering a Strava developer app and configuring client credentials, callback URL and approved scopes. |
 | Oura | Oura API v2 + OAuth 2.0 | Technically feasible after registering an OAuth app and configuring credentials/scopes. Personal access tokens were deprecated in December 2025. |
 | WHOOP | OAuth 2.0 + WHOOP API | Technically feasible after creating a developer app and obtaining client credentials; production launch has provider requirements. |
@@ -25,7 +25,7 @@ Third-party sign-in integrations use OAuth 2.0 authorization-code flow only. The
 
 ## Current product behavior
 
-The profile page presents the connection catalogue and explains each provider's status. The current preview account uses an unverified mobile identifier plus a four-digit PIN. It must not authorise third-party health-data connections. OAuth connection buttons remain unavailable until the account service is upgraded to verified authentication and encrypted token storage is deployed. The connection catalogue is a capability/status view, not proof of a successful connection.
+The profile page presents the connection catalogue and explains each provider's status. Apple Health and Health Connect are currently marked as native integration required; no native connector is falsely presented as active. The current preview account uses an unverified mobile identifier plus a four-digit PIN. It must not authorise third-party health-data connections. OAuth connection buttons remain unavailable until the account service is upgraded to verified authentication and encrypted token storage is deployed. The connection catalogue is a capability/status view, not proof of a successful connection.
 
 ## Required secrets and callback configuration
 
