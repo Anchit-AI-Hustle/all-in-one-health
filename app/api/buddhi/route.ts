@@ -62,11 +62,11 @@ export async function POST(request: Request) {
   }
 
 
-  const conversation = [...requestContext, question].join("\\n");
-  const routineIntent = /\\b(set|create|plan|build|organise|organize|schedule|help me with)\\b.{0,50}\\b(daily )?(routine|reminder|habit|schedule)\\b|\\b(daily routine|my routine)\\b|\\b(roz ka routine|daily ka routine)\\b/i.test(conversation);
+  const conversation = [...requestContext, question].join("\n");
+  const routineIntent = /\b(set|create|plan|build|organise|organize|schedule|help me with)\b.{0,50}\b(daily )?(routine|reminder|habit|schedule)\b|\b(daily routine|my routine)\b|\b(roz ka routine|daily ka routine)\b/i.test(conversation);
   if (routineIntent) {
-    const wake = conversation.match(/\\b(?:wake(?:\\s+up)?|get\\s+up|uth(?:ta|ti)?|uthne)\\b.{0,24}?(\\d{1,2})(?::([0-5]\\d))?\\s*(am|pm)?/i);
-    const bed = conversation.match(/\\b(?:sleep|bed(?:time)?|so(?:ta|ti)?|sone)\\b.{0,24}?(\\d{1,2})(?::([0-5]\\d))?\\s*(am|pm)?/i);
+    const wake = conversation.match(/\b(?:wake(?:\s+up)?|get\s+up|uth(?:ta|ti)?|uthne)\b.{0,24}?(\d{1,2})(?::([0-5]\d))?\s*(am|pm)?/i);
+    const bed = conversation.match(/\b(?:sleep|bed(?:time)?|so(?:ta|ti)?|sone)\b.{0,24}?(\d{1,2})(?::([0-5]\d))?\s*(am|pm)?/i);
     const normalise = (match: RegExpMatchArray | null) => {
       if (!match) return null;
       let hour = Number(match[1]), minute = Number(match[2] || 0);
@@ -93,7 +93,8 @@ export async function POST(request: Request) {
       sources: [{id:"routine",title:"TimesHealth+ daily routine",url:"https://times-health.anchit-tandon.com/",route:"/times-health/lifeengine"}],
     }, { headers });
   }
-\n  const hits = retrieve(question);
+
+  const hits = retrieve(question);
   if (hits.length === 0) {
     return NextResponse.json({
       mode: "retrieval",
