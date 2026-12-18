@@ -27,6 +27,8 @@ jobs:
       - run: node --experimental-strip-types scripts/buddhi-knowledge.test.mjs
       - name: Verify account, profile persistence and fitness connection boundaries
         run: node --experimental-sqlite scripts/account-worker.test.mjs
+      - name: Verify Disha assistant action planning and safe routine defaults
+        run: node --experimental-strip-types scripts/assistant-execution.test.mjs
       - run: node --experimental-strip-types scripts/times-health-acquisition-policy.test.mjs
       - name: Install isolated browser runner without mutating the application dependencies
         run: |
