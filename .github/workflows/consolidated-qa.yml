@@ -25,7 +25,8 @@ jobs:
       - run: npm run build:cloudflare
       - run: npm run typecheck
       - run: node --experimental-strip-types scripts/buddhi-knowledge.test.mjs
-      - name: Verify account, profile persistence and fitness connection boundaries\n        run: node --experimental-sqlite scripts/account-worker.test.mjs
+      - name: Verify account, profile persistence and fitness connection boundaries
+        run: node --experimental-sqlite scripts/account-worker.test.mjs
       - run: node --experimental-strip-types scripts/times-health-acquisition-policy.test.mjs
       - name: Install isolated browser runner without mutating the application dependencies
         run: |
