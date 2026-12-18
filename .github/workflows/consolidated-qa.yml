@@ -21,8 +21,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - run: npm run build
+      - run: npm run lint
+      - run: npm run build:cloudflare
       - run: npm run typecheck
+      - run: node --experimental-strip-types scripts/buddhi-knowledge.test.mjs
       - run: node --experimental-sqlite scripts/account-worker.test.mjs
       - run: node --experimental-strip-types scripts/times-health-acquisition-policy.test.mjs
       - name: Install isolated browser runner without mutating the application dependencies

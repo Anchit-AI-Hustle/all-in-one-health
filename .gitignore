@@ -144,3 +144,7 @@ Thumbs.db
 
 # Agent worktrees (local only)
 .claude/worktrees/
+.open-next/
+health-qa/
+
+.wrangler/

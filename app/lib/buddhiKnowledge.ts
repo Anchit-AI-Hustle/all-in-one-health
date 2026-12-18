@@ -13,11 +13,27 @@ export const evidence:Evidence[]=[
 {id:"care",title:"TimesHealth+ healthcare navigation",url:"https://times-health.anchit-tandon.com/explore",route:"/explore",keywords:"doctor test screening checkup pharmacy medicine insurance benefits appointment recovery physiotherapy",text:"Find relevant healthcare services and prepare questions for a qualified clinician. Confirm booking, prices, eligibility and coverage directly with the provider. The app cannot diagnose, prescribe or guarantee an appointment."},
 {id:"routine",title:"TimesHealth+ daily routine",url:"https://times-health.anchit-tandon.com/",route:"/times-health/lifeengine",keywords:"routine plan reminder habit daily weekly sleep hydration water goal tracker",text:"Use the daily tracker to review recorded activity, sleep and hydration and choose the next incomplete habit. The web app supports manual logging; device health access depends on compatible native builds. Missing measurements are not invented."}
 ];
-<<<<<<< Updated upstream
 const tokens = (text: string): string[] => text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
-=======
-const tokens=(s:string):string[]=>s.toLowerCase().match(/[a-z0-9]+/g)??[];
->>>>>>> Stashed changes
-const stop=new Set(["the","a","an","to","for","my","i","me","how","can","what","is","and","of","in","with","want","help","do","you"]);
-export function retrieve(query:string){const words=[...new Set(tokens(query).filter(w=>!stop.has(w)))];return evidence.map(e=>({e,score:words.reduce((n,w)=>n+(tokens(e.keywords).includes(w)?3:tokens(e.text).includes(w)?1:0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,4).map(x=>x.e);}
-export function urgent(query:string){return /chest pain|can't breathe|cannot breathe|difficulty breathing|severe bleeding|unconscious|overdose|kill myself|suicid|self.harm|stroke symptoms/i.test(query);}
+const stop = new Set(["the", "a", "an", "to", "for", "my", "i", "me", "how", "can", "what", "is", "and", "of", "in", "with", "want", "help", "do", "you", "please", "should", "your", "about"]);
+const synonyms: Record<string, string[]> = {
+  running: ["run"], runner: ["run"], runners: ["run"], marathons: ["marathon"],
+  anxious: ["anxiety"], stressed: ["stress"], stressors: ["stress"],
+  meals: ["meal"], dietary: ["diet"], dietitian: ["diet"],
+  parents: ["parent"], father: ["parent"], mother: ["parent"],
+  medicines: ["medicine"], medication: ["medicine"], medications: ["medicine"], meds: ["medicine"]
+};
+export function retrieve(query: string) {
+  const words = [...new Set(tokens(query).filter(word => !stop.has(word)))];
+  if (!words.length) return [];
+  return evidence.map((item, index) => {
+    const keywordSet = new Set(tokens(item.keywords));
+    const textSet = new Set(tokens(item.text));
+    const matched = words.filter(word => [word, ...(synonyms[word] ?? [])].some(candidate => keywordSet.has(candidate)));
+    const supportingText = words.filter(word => textSet.has(word)).length;
+    return { item, matches: matched.length, score: matched.length * 4 + Math.min(supportingText, 4) * 0.2, index };
+  }).filter(result => result.matches > 0)
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .slice(0, 4)
+    .map(result => result.item);
+}
+export function urgent(query: string) { return /chest pain|can't breathe|cannot breathe|difficulty breathing|trouble breathing|shortness of breath|severe bleeding|unconscious|overdose|kill myself|want to die|end my life|hurt myself|self[\s-]?harm|suicid|stroke symptoms|face drooping|severe allergic reaction/i.test(query); }

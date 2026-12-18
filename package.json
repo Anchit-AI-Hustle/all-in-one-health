@@ -8,17 +8,21 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "node scripts/static-audit.mjs",
     "typecheck": "tsc --noEmit",
-    "deploy": "node scripts/deploy.js",
-    "build:deploy": "npm run build && npm run deploy post-build",
-    "dev:deploy": "next dev & node scripts/deploy.js watch",
-    "dev:auto": "npm run dev:deploy",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "build:deploy": "npm run deploy",
+    "dev:deploy": "npm run preview",
+    "dev:auto": "npm run preview",
     "commit": "bash scripts/auto-commit.sh",
     "setup:auto": "bash scripts/setup-auto-commit.sh",
     "auto-commit": "bash scripts/auto-commit.sh",
     "watch:commit": "bash scripts/watch-and-commit.sh",
-    "dev:watch": "npm run dev & npm run watch:commit"
+    "dev:watch": "npm run dev & npm run watch:commit",
+    "build:cloudflare": "opennextjs-cloudflare build",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "test:buddhi": "node --experimental-strip-types scripts/buddhi-knowledge.test.mjs"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
@@ -42,6 +46,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.20.20",
     "@types/node": "^26.2.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
@@ -49,6 +54,12 @@
     "fast-check": "^4.11.0",
     "postcss": "^8.5.31",
     "tailwindcss": "^3.4.19",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "wrangler": "^4.176.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "esbuild@0.28.1": true,
+    "workerd@1.20261216.1": true
   }
 }
