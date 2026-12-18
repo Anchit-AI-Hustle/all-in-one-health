@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, RotateCcw, Send, Sparkles, X } from "lucide-react";
 import s from "./disha.module.css";
+import { executeAssistantAction, type AssistantAction } from "./lib/assistantExecution";
 
 type Source = { id: string; title: string; url: string; route: string };
 type Message = {
@@ -11,6 +12,9 @@ type Message = {
   text: string;
   mode?: string;
   sources?: Source[];
+  action?: AssistantAction;
+  actionStatus?: string;
+  actionBusy?: boolean;
 };
 
 const STARTERS = [
@@ -70,7 +74,7 @@ export default function Disha() {
     box.current?.focus();
   }
 
-  async function ask(q: string) {
+  async function executeAction(messageId:string, action:AssistantAction) {\n    setMessages((prev)=>prev.map((m)=>m.id===messageId?{...m,actionBusy:true,actionStatus:undefined}:m));\n    try {\n      const result=await executeAssistantAction(action);\n      setMessages((prev)=>prev.map((m)=>m.id===messageId?{...m,actionBusy:false,actionStatus:result}:m));\n    } catch (e) {\n      setMessages((prev)=>prev.map((m)=>m.id===messageId?{...m,actionBusy:false,actionStatus:e instanceof Error?e.message:"I could not save this routine. Please try again."}:m));\n    }\n  }\n\n  async function ask(q: string) {
     const clean = q.trim();
     if (!clean || busy) return;
     setQuestion("");
@@ -84,7 +88,7 @@ export default function Disha() {
       const res = await fetch("/api/disha", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: clean }),
+        body: JSON.stringify({ question: clean, history: messages.filter((m) => m.role === "user").slice(-8).map((m) => m.text) }),
         signal: controller.signal
       });
       const data = await res.json();
@@ -168,6 +172,17 @@ export default function Disha() {
                 }
               >
                 <p>{msg.text}</p>
+                {msg.action && (
+                  <div className={s.actionCard}>
+                    <strong>{msg.action.label}</strong>
+                    <ul>
+                      {(["move","water","sleep"] as const).map((kind)=>(
+                        <li key={kind}>{({move:"Movement",water:"Hydration",sleep:"Wind-down"}[kind])} · {msg.action!.rules[kind].time}</li>
+                      ))}
+                    </ul>
+                    {msg.actionStatus ? <p role="status">{msg.actionStatus}</p> : <button type="button" disabled={!!msg.actionBusy} onClick={()=>void executeAction(msg.id,msg.action!)}>{msg.actionBusy?"Saving…":"Save my routine"}</button>}
+                  </div>
+                )}
                 {msg.sources && msg.sources.length > 0 && (
                   <div className={s.sources}>
                     <span className={s.sourcesLabel}>Verified sources · Open directly</span>
