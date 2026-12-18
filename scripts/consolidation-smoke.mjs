@@ -51,7 +51,7 @@ try{for(const [name,cfg] of [["desktop",{viewport:{width:1440,height:960}}],["iP
   assert.equal(savedGames[0].budget,"2400");
   await play.getByRole("heading", {name:"Hudle"}).waitFor();
   await play.getByRole("heading", {name:"Huddle Arena"}).waitFor();
-  await play.locator(".cityFilter select").selectOption("Ahmedabad");
+  await play.getByLabel("Filter city").selectOption("Ahmedabad");
   await play.getByRole("heading", {name:"Motera"}).waitFor();
   await play.getByRole("heading", {name:"Satellite"}).waitFor();
   assert.equal(await play.getByRole("heading", {name:"Chhedanagar"}).count(),0);
