@@ -33,6 +33,30 @@ try{for(const [name,cfg] of [["desktop",{viewport:{width:1440,height:960}}],["iP
   assert.equal(savedRoutine.sleep.time,"22:00");
   assert.equal(savedRoutine.medicine.enabled,false);
   assert.equal(savedRoutine.bp.enabled,false);
+  await page.goto(origin + "/times-health/play");
+  const play = page.locator("[data-sports-play]");
+  await play.waitFor();
+  await play.getByLabel("Choose a sport").selectOption("Football");
+  await play.getByLabel("City or neighbourhood").fill("Noida");
+  await play.getByLabel("Date").fill("2099-01-01");
+  await play.getByLabel("Preferred start time").fill("19:00");
+  await play.getByLabel("Players").fill("8");
+  await play.getByLabel("Optional total budget (₹)").fill("2400");
+  await play.getByRole("button", {name:/Save game plan/}).click();
+  await play.getByText(/Game plan saved on this device/).waitFor();
+  const savedGames = await page.evaluate(() => JSON.parse(localStorage.getItem("times-health-play-plans-v1") || "[]"));
+  assert.equal(savedGames[0].sport,"Football");
+  assert.equal(savedGames[0].city,"Noida");
+  assert.equal(savedGames[0].players,8);
+  assert.equal(savedGames[0].budget,"2400");
+  await play.getByRole("heading", {name:"Hudle"}).waitFor();
+  await play.getByRole("heading", {name:"Huddle Arena"}).waitFor();
+  await play.locator(".cityFilter select").selectOption("Ahmedabad");
+  await play.getByRole("heading", {name:"Motera"}).waitFor();
+  await play.getByRole("heading", {name:"Satellite"}).waitFor();
+  assert.equal(await play.getByRole("heading", {name:"Chhedanagar"}).count(),0);
+  assert.equal(await play.getByRole("link", {name:/Call \+91 72278 90349/}).getAttribute("href"),"tel:+917227890349");
+
 
   await panel.getByLabel("Ask Disha").press("Escape");
   await panel.waitFor({state:"detached"});
