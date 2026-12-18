@@ -335,11 +335,13 @@ New `NutritionExperience.tsx`:
 
 ### 22. TH+ Play (Req 22)
 
-New `PlayExperience.tsx`:
-- Sport picker, group creation stored in `th-play-groups-v1`.
-- Venue discovery: static sample venues for MVP; real availability requires venue API (blocked, recorded).
-- Share link to group session using URL params.
-- No fabricated bookings.
+Implemented `SportsPlayExperience.tsx`:
+- Sport picker, city/neighbourhood, date, time, duration, player count and optional budget.
+- Save and remove local game plans in `times-health-play-plans-v1`; calculate an explicitly estimated per-player split.
+- User-initiated WhatsApp invitation share; it is a group invitation, not a reservation.
+- Hudle app handoff for its live multi-city venue inventory and slot booking.
+- Huddle Arena directory with six published grounds across Mumbai, Ahmedabad and Vadodara; call/email handoff for current availability and prices.
+- Provider confirmations, inventory, checkout and payments remain external; no fabricated slots, prices or bookings.
 
 ### 23. Memberships and payments (Req 23)
 
