@@ -16,8 +16,8 @@ function profileShape(row){return row?{displayName:row.display_name,language:row
 const goalOptions=["build_consistency","improve_fitness","run_5k","run_10k","strength","flexibility","better_sleep","stress_management","general_wellbeing"];
 const activityOptions=["walking","running","yoga","strength","cycling","swimming","sports","meditation"];
 const connections=[
- {id:"apple_health",name:"Apple Health",kind:"native",status:"device_permission",canConnect:false,detail:"Connect from the Health tracker on a compatible iPhone native build. Browser access is not supported."},
- {id:"health_connect",name:"Android Health Connect",kind:"native",status:"device_permission",canConnect:false,detail:"Connect from the Health tracker on a compatible Android native build."},
+ {id:"apple_health",name:"Apple Health",kind:"native",status:"native_integration_required",canConnect:false,detail:"HealthKit is the correct iOS path, but the native plugin, entitlements and device-permission flow are not wired yet. Browser access is not supported."},
+ {id:"health_connect",name:"Android Health Connect",kind:"native",status:"native_integration_required",canConnect:false,detail:"Health Connect is the correct Android path, but native SDK permissions and device tests are not wired yet."},
  {id:"strava",name:"Strava",kind:"oauth",status:"blocked",canConnect:false,detail:"Strava supports OAuth 2.0 and activity APIs. A registered developer app, client credentials, verified account authentication and encrypted token storage are required."},
  {id:"oura",name:"Oura",kind:"oauth",status:"blocked",canConnect:false,detail:"Oura API v2 supports OAuth 2.0. Register an OAuth app; personal access tokens were deprecated in December 2025. Verified account authentication and encrypted token storage are required."},
  {id:"whoop",name:"WHOOP",kind:"oauth",status:"blocked",canConnect:false,detail:"WHOOP supports OAuth 2.0, but requires a registered developer app, requested scopes, verified account authentication and encrypted token storage."},
