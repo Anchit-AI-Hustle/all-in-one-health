@@ -40,7 +40,7 @@ export async function POST(request: Request) {
     }
     const body = JSON.parse(raw);
     question = typeof body?.question === "string" ? body.question.trim() : "";
-    const history = Array.isArray(body?.history) ? body.history.filter((x: unknown) => typeof x === "string").slice(-8) as string[] : [];
+    const history = Array.isArray(body?.history) ? body.history.filter((x: unknown) => typeof x === "string").slice(-6).map((x: string) => x.slice(0, 500)) as string[] : [];
     requestContext = history;
   } catch {
     return NextResponse.json({ error: "Unable to process your question." }, { status: 400, headers });
