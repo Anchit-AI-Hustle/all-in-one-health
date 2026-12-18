@@ -61,13 +61,14 @@ const STARTERS = [
   "Half marathon training",
   "Ghar ka Indian diet plan",
   "Stress & neend ke liye",
-  "Maa-baap ki family care"
+  "Maa-baap ki family care",
+  "Find sports venues & book a court"
 ] as const;
 
 const WELCOME: Message = {
   id: "welcome",
   role: "assistant",
-  text: "Namaste! Main Disha hoon — aapki sehat ki guiding light, har din.\n\nYoga, ghar ka diet plan, running, stress ya maa-baap ki family care — jo bhi sawaal ho, Chat, Talk ya Call mode mein poochhein."
+  text: "Namaste! Main Disha hoon — aapki sehat ki guiding light, har din.\n\nYoga, ghar ka diet plan, running, sports booking, stress ya maa-baap ki family care — jo bhi sawaal ho, Chat, Talk ya Call mode mein poochhein."
 };
 
 function formatClock(sec: number) {
