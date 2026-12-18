@@ -19,7 +19,7 @@ Third-party sign-in integrations use OAuth 2.0 authorization-code flow only. The
 | WHOOP | OAuth 2.0 + WHOOP API | Technically feasible after creating a developer app and obtaining client credentials; production launch has provider requirements. |
 | Google Health (Fitbit / Pixel ecosystem) | Google OAuth 2.0 + Google Health API | Successor to the legacy Fitbit Web API. All scopes are restricted and require a privacy/security review. |
 | Garmin Connect | Garmin Health API | Requires Garmin partner approval and approved credentials; not a self-serve generic OAuth integration. |
-| Samsung Health | Samsung Health SDK | Native SDK integration required; no generic web OAuth connector. |
+| Samsung Health | Android Health Connect (preferred); Samsung Health Data SDK as a separate native option | Samsung Health data can be shared through Health Connect once the app's native integration is shipped. Direct Samsung Health Data SDK distribution requires partner registration/approval. |
 | Fitbit Web API | Legacy Fitbit OAuth/API | Retired; do not build a new Fitbit Web API integration. Migrate to Google Health API when approved. |
 | Google Fit | Legacy Google Fit APIs | Deprecating in 2026; use Health Connect for Android on-device data or Google Health API for approved cloud-based integrations. |
 
@@ -40,5 +40,5 @@ Do not create credentials or secrets in source control. For every provider enabl
 - WHOOP OAuth: https://developer.whoop.com/docs/developing/oauth/
 - WHOOP API: https://developer.whoop.com/api/
 - Google Health API: https://developers.google.com/health/about
-- Android Health Connect: https://developer.android.com/health-and-fitness/health-connect
+- Android Health Connect: https://developer.android.com/health-and-fitness/health-connect\n- Samsung Health via Health Connect: https://developer.samsung.com/health/blog/en/accessing-samsung-health-data-through-health-connect\n- Samsung Health Data SDK partner process: https://developer.samsung.com/health/data/process.html
 - Google Fit migration: https://developer.android.com/health-and-fitness/health-connect/migration/fit/faq
