@@ -74,7 +74,17 @@ export default function Disha() {
     box.current?.focus();
   }
 
-  async function executeAction(messageId:string, action:AssistantAction) {\n    setMessages((prev)=>prev.map((m)=>m.id===messageId?{...m,actionBusy:true,actionStatus:undefined}:m));\n    try {\n      const result=await executeAssistantAction(action);\n      setMessages((prev)=>prev.map((m)=>m.id===messageId?{...m,actionBusy:false,actionStatus:result}:m));\n    } catch (e) {\n      setMessages((prev)=>prev.map((m)=>m.id===messageId?{...m,actionBusy:false,actionStatus:e instanceof Error?e.message:"I could not save this routine. Please try again."}:m));\n    }\n  }\n\n  async function ask(q: string) {
+  async function executeAction(messageId: string, action: AssistantAction) {
+    setMessages((prev) => prev.map((m) => m.id === messageId ? { ...m, actionBusy: true, actionStatus: undefined } : m));
+    try {
+      const result = await executeAssistantAction(action);
+      setMessages((prev) => prev.map((m) => m.id === messageId ? { ...m, actionBusy: false, actionStatus: result } : m));
+    } catch (e) {
+      setMessages((prev) => prev.map((m) => m.id === messageId ? { ...m, actionBusy: false, actionStatus: e instanceof Error ? e.message : "I could not save this routine. Please try again." } : m));
+    }
+  }
+
+  async function ask(q: string) {
     const clean = q.trim();
     if (!clean || busy) return;
     setQuestion("");
@@ -181,6 +191,21 @@ export default function Disha() {
                       ))}
                     </ul>
                     {msg.actionStatus ? <p role="status">{msg.actionStatus}</p> : <button type="button" disabled={!!msg.actionBusy} onClick={()=>void executeAction(msg.id,msg.action!)}>{msg.actionBusy?"Saving…":"Save my routine"}</button>}
+                  </div>
+                )}
+                {msg.action && (
+                  <div className={s.actionCard}>
+                    <strong>{msg.action.label}</strong>
+                    <ul>
+                      {(["move", "water", "sleep"] as const).map((kind) => (
+                        <li key={kind}>{({ move: "Movement", water: "Hydration", sleep: "Wind-down" }[kind])} · {msg.action!.rules[kind].time}</li>
+                      ))}
+                    </ul>
+                    {msg.actionStatus ? <p role="status">{msg.actionStatus}</p> : (
+                      <button type="button" disabled={!!msg.actionBusy} onClick={() => void executeAction(msg.id, msg.action!)}>
+                        {msg.actionBusy ? "Saving…" : "Save my routine"}
+                      </button>
+                    )}
                   </div>
                 )}
                 {msg.sources && msg.sources.length > 0 && (
