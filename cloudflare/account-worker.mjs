@@ -1,5 +1,5 @@
 // SMS-free concept accounts. Phone is a login identifier, NOT verified identity.
-// Preview accounts must not authorize clinical records or third-party health-data OAuth.
+// Preview accounts must not authorize clinical records or third-party health-data OAuth.\n// Profile endpoints persist non-clinical preferences; provider catalogue is informational until verified auth exists.
 const enc=new TextEncoder(), cookie="__Host-th_preview_session", ttl=86400;
 const origin="https://times-health.anchit-tandon.com";
 const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,"0")).join("");
