@@ -9,7 +9,7 @@ assert.equal(action.rules.water.time,"08:00");
 assert.equal(action.rules.sleep.time,"22:00");
 assert.equal(action.rules.medicine.enabled,false,"Medication reminders must never be inferred");
 assert.equal(action.rules.bp.enabled,false,"Clinical reminders must never be inferred");
-for(const [kind,rule] of Object.entries(action.rules)){assert.match(rule.time,/^([01]\\d|2[0-3]):[0-5]\\d$/,kind+" must have a valid 24-hour time")}
+for(const [kind,rule] of Object.entries(action.rules)){assert.match(rule.time,/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/,kind+" must have a valid 24-hour time")}
 const first=planRoutineConversation(["hi can you help me set my daily routine"]);
 assert.equal(first.mode,"clarify","Routine intent should trigger a useful follow-up, not a generic tracker link");
 assert.match(first.answer,/wake up and go to bed/i);
