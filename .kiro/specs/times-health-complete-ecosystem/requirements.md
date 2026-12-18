@@ -427,11 +427,15 @@ The Web App shall provide sports planning with honest venue-booking boundaries.
 
 #### Acceptance Criteria
 
-22.1 THE Web App SHALL provide sport discovery, venue discovery with verified information, location filtering, group creation, invitations and group scheduling.
+22.1 THE Web App SHALL provide sport discovery, verified partner/venue discovery, city filtering for published venue directories, a local game planner, session scheduling, estimated cost splitting and user-initiated group invitation sharing.
 
-22.2 WHEN a booking requires real venue availability and payment, THEN the Web App SHALL hand off to the venue or record the dependency, and SHALL NOT fabricate venues, slots or successful bookings.
+22.2 WHEN a booking requires real venue availability, pricing or payment, THEN the Web App SHALL hand off to the provider and SHALL NOT fabricate venues, slots, prices, payment or successful bookings. A saved game plan or shared invitation SHALL NOT be represented as a confirmed reservation.
 
-22.3 THE Web App SHALL track fitness activity for scheduled sessions and calculate shared costs as estimates.
+22.3 THE Web App SHALL track fitness activity for scheduled sessions only when the user records or an authorised device/provider supplies the activity, and calculate shared costs as estimates.
+
+22.4 THE Web App SHALL provide clearly distinguished booking handoffs for Hudle and Huddle Arena, including provider-specific links/contact details and the exact booking boundary.
+
+22.5 WHEN a provider API, commercial agreement or booking credentials are unavailable, THEN the External Dependency Register SHALL record the blocker; the product SHALL continue to support planning and provider handoff without simulating checkout or booking confirmation.
 
 ### Requirement 23: Memberships, entitlements and payments
 
