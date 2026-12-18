@@ -40,17 +40,16 @@ export function planRoutineConversation(messages:string[]):RoutineConversationPl
  if(!intent)return null;
  const wake=conversation.match(/\b(?:wake(?:\s+up)?|get\s+up|uth(?:ta|ti)?|uthne)\b.{0,24}?(\d{1,2})(?::([0-5]\d))?\s*(am|pm)?/i);
  const bed=conversation.match(/\b(?:sleep|bed(?:time)?|so(?:ta|ti)?|sone)\b.{0,24}?(\d{1,2})(?::([0-5]\d))?\s*(am|pm)?/i);
- const normalise=(match:RegExpMatchArray|null)=>{
+ const normalise=(match:RegExpMatchArray|null,defaultPeriod:"am"|"pm")=>{
   if(!match)return null;
   let hour=Number(match[1]),minute=Number(match[2]||0);
-  const suffix=(match[3]||"").toLowerCase();
+  const suffix=((match[3]||defaultPeriod).toLowerCase());
   if(suffix==="pm"&&hour<12)hour+=12;
   if(suffix==="am"&&hour===12)hour=0;
-  if(!suffix&&hour>=1&&hour<=6)hour+=12;
   if(hour>23||minute>59)return null;
   return String(hour).padStart(2,"0")+":"+String(minute).padStart(2,"0");
  };
- const wakeTime=normalise(wake),bedTime=normalise(bed);
+ const wakeTime=normalise(wake,"am"),bedTime=normalise(bed,"pm");
  if(!wakeTime||!bedTime)return {mode:"clarify",answer:"Absolutely. I can help build and save a practical daily routine rather than just send you to another page. What time do you usually wake up and go to bed? You can reply naturally, for example: “I wake at 6:30 am and sleep at 10:30 pm.”"};
  const action=buildRoutineAction(wakeTime,bedTime);
  return {mode:"action",action,answer:"Based on your timings, I’ve prepared three optional reminders: movement at "+action.rules.move.time+", hydration at "+action.rules.water.time+", and a wind-down routine at "+action.rules.sleep.time+". Medication and blood-pressure reminders are left off; those should follow your own instructions. Review and save this schedule below."};
