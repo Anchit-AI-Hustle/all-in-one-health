@@ -23,7 +23,7 @@ const connections=[
  {id:"whoop",name:"WHOOP",kind:"oauth",status:"blocked",canConnect:false,detail:"WHOOP supports OAuth 2.0, but requires a registered developer app, requested scopes, verified account authentication and encrypted token storage."},
  {id:"google_health",name:"Google Health",kind:"restricted_oauth",status:"review_required",canConnect:false,detail:"Google Health API replaces legacy Fitbit Web API. Access requires Google OAuth 2.0 and a privacy/security review for restricted health scopes."},
  {id:"garmin",name:"Garmin Connect",kind:"partner_api",status:"approval_required",canConnect:false,detail:"Garmin Health API access requires Garmin partner approval and approved credentials."},
- {id:"samsung_health",name:"Samsung Health",kind:"native_sdk",status:"native_sdk_required",canConnect:false,detail:"Requires a supported Samsung Health SDK/native integration; no generic web OAuth connection is available."},
+ {id:"samsung_health",name:"Samsung Health",kind:"native",status:"via_health_connect",canConnect:false,detail:"Samsung Health data can be shared through Android Health Connect where the user enables it. This becomes available after the native Health Connect integration is shipped; the separate Samsung SDK has partner requirements."},
  {id:"fitbit",name:"Fitbit Web API",kind:"retired",status:"retired",canConnect:false,detail:"Legacy Fitbit Web API and OAuth endpoints were turned off on 2 November 2026. New integrations should use Google Health API, subject to restricted-scope review."},
  {id:"google_fit",name:"Google Fit",kind:"deprecated",status:"use_health_connect",canConnect:false,detail:"Google Fit APIs are being deprecated in 2026. Use Android Health Connect for on-device Android data."}
 ];
