@@ -24,13 +24,15 @@ export async function executeAssistantAction(action:AssistantAction):Promise<str
  const cap=(window as Window&{Capacitor?:{isNativePlatform?:()=>boolean;Plugins?:{LocalNotifications?:{cancel:(v:{notifications:{id:number}[]})=>Promise<unknown>;requestPermissions:()=>Promise<{display:string}>;schedule:(v:{notifications:{id:number;title:string;body:string;schedule:{on:{hour:number;minute:number};repeats:boolean}}[]})=>Promise<unknown>}}}}).Capacitor;
  const plugin=cap?.isNativePlatform?.()?cap.Plugins?.LocalNotifications:undefined;
  if(!plugin)return "Your three reminders were saved on this device. On the website, export them to your calendar to receive alerts when the site is closed.";
- await plugin.cancel({notifications:definitions.map(([, ,id])=>({id}))});
- const enabled=definitions.filter(([kind])=>action.rules[kind].enabled);
- if(!enabled.length)return "Your reminder preferences were saved; all native alerts are turned off.";
- const permission=await plugin.requestPermissions();
- if(permission.display!=="granted")return "Your reminder preferences were saved, but notification permission was not granted. Enable notifications or export the schedule to your calendar.";
- await plugin.schedule({notifications:enabled.map(([kind,label,id])=>{const [hour,minute]=action.rules[kind].time.split(":").map(Number);return {id,title:"Times Health+",body:label,schedule:{on:{hour,minute},repeats:true}}})});
- return "Your three daily reminders were saved and scheduled on this device.";
+ try{
+  await plugin.cancel({notifications:definitions.map(([, ,id])=>({id}))});
+  const enabled=definitions.filter(([kind])=>action.rules[kind].enabled);
+  if(!enabled.length)return "Your reminder preferences were saved; all native alerts are turned off.";
+  const permission=await plugin.requestPermissions();
+  if(permission.display!=="granted")return "Your reminder preferences were saved, but notification permission was not granted. Enable notifications or export the schedule to your calendar.";
+  await plugin.schedule({notifications:enabled.map(([kind,label,id])=>{const [hour,minute]=action.rules[kind].time.split(":").map(Number);return {id,title:"Times Health+",body:label,schedule:{on:{hour,minute},repeats:true}}})});
+  return "Your three daily reminders were saved and scheduled on this device.";
+ }catch{return "Your reminder preferences were saved on this device, but native notification scheduling failed. Check notification permissions and try again.";}
 }
 
 export type RoutineConversationPlan={mode:"clarify"|"action";answer:string;action?:AssistantAction};
