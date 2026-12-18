@@ -2,7 +2,7 @@
 
 import {useEffect,useState} from "react";
 import Link from "next/link";
-import {Activity,ArrowRight,CheckCircle2,Clock3,LockKeyhole,RefreshCw,Smartphone,Watch} from "lucide-react";
+import {Activity,ArrowRight,CheckCircle2,Clock3,LockKeyhole,Smartphone,Watch} from "lucide-react";
 import styles from "./profileExperience.module.css";
 
 type Profile={
