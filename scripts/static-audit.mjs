@@ -47,6 +47,13 @@ for (const file of appFiles) {
   }
 }
 
+for (const dir of ["public", ".open-next/assets"]) {
+  try {
+    const entries = await readdir(join(root, dir), { withFileTypes: true });
+    if (entries.some(entry => entry.name === ".DS_Store")) failures.push(dir + ": macOS metadata must not be deployed as a public asset");
+  } catch {}
+}
+
 const pkg = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
 if (pkg.engines?.node !== "22.x") failures.push("package.json: expected Node.js 22.x engine");
 if (!pkg.devDependencies?.["@opennextjs/cloudflare"]) failures.push("package.json: missing OpenNext adapter");
