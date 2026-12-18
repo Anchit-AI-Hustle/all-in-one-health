@@ -2,7 +2,8 @@
 
 import {useCallback,useEffect,useState} from "react";
 import Link from "next/link";
-import {ShieldCheck,ArrowRight,Activity,HeartPulse,Footprints,Apple,Users,Heart,CalendarDays,RefreshCw,LogOut} from "lucide-react";
+import {ShieldCheck,ArrowRight,RefreshCw,LogOut} from "lucide-react";
+import ProfileExperience from "./ProfileExperience";
 import s from "./wellbeing.module.css";
 
 type AccountState={configured:boolean;signedIn:boolean;phoneLast4?:string;phoneVerified?:boolean};
@@ -89,18 +90,7 @@ export default function AccountExperience(){
   </section>
 
   {signedIn?<section className={s.panel} data-account-home>
-   <h2>Your health workspace</h2>
-   <p>Open any feature below. Your measurements are never filled with sample values; each tracker explains how to add real readings.</p>
-   <div className={s.accountGrid}>
-    {destinations.map(({href,title,detail,Icon})=><Link className={s.accountLink} href={href} key={href}><Icon size={22}/><span><strong>{title}</strong><small>{detail}</small></span><ArrowRight size={17}/></Link>)}
-   </div>
-   <div className={s.accountStatus} data-account-data-boundary>
-    <h3>Know where your data lives</h3>
-    <p><strong>Health readings and activity logs:</strong> currently saved on this device only. They are not synced to this preview account or across devices.</p>
-    <p><strong>Native health data:</strong> available only in a compatible native app after you grant device permissions.</p>
-    <p><strong>Privacy:</strong> this PIN-only preview account does not verify mobile ownership. Do not store sensitive medical records or use it as a medical-record vault.</p>
-    <p>No health measurements, blood pressure values or activity totals are invented to make the dashboard look populated.</p>
-   </div>
+   <ProfileExperience/>
    <div className={s.accountActions}>
     <Link href="/explore">Explore all services <ArrowRight size={17}/></Link>
     <button type="button" disabled={busy} onClick={()=>void submit("logout")}><LogOut size={17}/>{busy?"Signing out…":"Sign out"}</button>
